@@ -4,8 +4,30 @@
    reference/index.html (ACCEPTANCE.md: tokens must be identical, not "similar"). */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Geist Sans latin-ext (Jocc, via Suzan msg 279/281/283): the ONLY deliberate content
+   deviation from reference/index.html, see docs/DEVIATIONS.md #1. The reference's own
+   Geist Sans files have no latin-ext companion at all, so "ő"/"ű" (U+0151/U+0171) fall
+   back to a system font mid-sentence in body text -- Jocc asked for this fixed, for
+   all three weights actually used (400/500/600), not just one.
+   Sourced from npm `geist@1.0.1` (Vercel's own package, dist/fonts/geist-sans/
+   Geist-{Regular,Medium,SemiBold}.woff2), NOT the current `geist` package (now
+   "Version 1.900", ttfautohint-rebuilt) and NOT @fontsource/geist-sans's own "latin"
+   files' upstream (same metadata.json "subsets":["latin"] -- deliberately latin-only
+   there, confirmed, not a packaging oversight). geist@1.0.1 is the version-matched
+   source: its three font files report the IDENTICAL internal version string
+   ("Version 1.002;Glyphs 3.1.2 (3151)") as the reference's own already-embedded latin
+   files -- same family, same build, same hinting, just a different Unicode subset cut
+   via `pyftsubset`, not a different release that happens to share a name. Verified by
+   decoding the cmap table of the actual produced woff2 files (not just trusting the
+   declared unicode-range): U+0151/U+0171/U+0150/U+0170 (ő/ű/Ő/Ű) are all present,
+   mapped to ohungarumlaut/uhungarumlaut/Ohungarumlaut/Uhungarumlaut. Same unicode-range
+   as the sibling Geist Mono/Bricolage latin-ext files below (same Unicode block, not a
+   per-family guess). */
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

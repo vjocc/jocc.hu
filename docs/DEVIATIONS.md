@@ -1,0 +1,81 @@
+# Deliberate deviations from reference/index.html
+
+`reference/` is the measuring stick for this rebuild -- nobody edits it, and every
+other decision in this project defaults to matching it exactly. This file is the
+complete list of the exceptions to that: every place the Nuxt build is intentionally
+NOT a literal copy of the reference, why, who decided it, and when.
+
+**The rule going forward (Suzan msg 283, 2026-12-08):** fidelity to the reference means
+matching its *observable outcome*, not its source layout. Where the runtime
+environment genuinely differs (static file vs. SSR + hydration), the implementation
+may differ in structure *if and only if* the result is the same. This is not a general
+license to improve on the reference -- every single deviation, found by anyone,
+working on anything in this project, gets a new dated entry below. If it isn't
+written here, it isn't an approved deviation.
+
+---
+
+## 1. Geist Sans latin-ext font files (content gap, not layout)
+
+**What:** `public/fonts/geist-sans-latin-ext-{400,500,600}-normal.woff2` -- three new
+font files with no equivalent in `reference/fonts/`.
+
+**Why:** The reference's own Geist Sans files have no `latin-ext` subset at all (only
+`latin`), so Hungarian characters outside Latin-1 -- specifically "ő" (U+0151) and "ű"
+(U+0171), both cases -- fall back to the browser's system font mid-sentence in regular
+body text. This is already true of the reference itself (Suzan confirmed: not a
+reconstruction mistake, not something introduced by the Nuxt rebuild).
+
+**Decided by:** Jocc, relayed via Suzan (msg 279, 2026-12-08). Explicit request: fix
+it, for all three Geist Sans weights actually used in the design (400/500/600), not
+just one.
+
+**How it was done, and how it was verified (not just "the file downloaded"):**
+Sourced from npm `geist@1.0.1` (Vercel's own package), specifically
+`dist/fonts/geist-sans/Geist-{Regular,Medium,SemiBold}.woff2` -- confirmed via each
+file's own `name` table to report the identical internal version string
+("Version 1.002;Glyphs 3.1.2 (3151)") as the reference's own already-embedded `latin`
+files, i.e. the same font build, not a different release that happens to share a
+family name. (The *current* npm `geist` package, 1.9.x, is a newer, ttfautohint-rebuilt
+font -- deliberately not used, to avoid mixing font versions within one family.)
+Subset to the `latin-ext` Unicode range with `pyftsubset` (fonttools), using the exact
+same unicode-range already used for the sibling Geist Mono/Bricolage Grotesque
+latin-ext files in this project (same Unicode block, not a per-family guess). Verified
+by decoding the actual produced `.woff2` files' `cmap` table directly -- not by
+trusting the declared unicode-range or assuming a successful download means the glyphs
+are present -- and confirming U+0151/U+0171/U+0150/U+0170 (ő/ű/Ő/Ű) all map to real
+glyphs (`ohungarumlaut`/`uhungarumlaut`/`Ohungarumlaut`/`Uhungarumlaut`).
+
+## 2. Theme/corners preference applied via a pre-paint `<head>` script, not an
+   end-of-body script (SSR timing, not a content change)
+
+**What:** `nuxt.config.ts`'s `app.head.script` contains a small blocking inline
+script that reads the `jocc-theme`/`jocc-corners` localStorage keys and sets
+`data-theme`/`data-corners` on `<html>` (and the theme-color meta tag) before the
+browser paints anything. The reference's equivalent logic runs in a `<script>` at the
+very end of `<body>` (`reference/index.html` line 473, right before `</body>`) --
+i.e. a *different position in the document* than this project uses.
+
+**Why the position had to change for the outcome to match:** In the reference, that
+position is effectively "before paint" anyway, because it's one static HTML file
+parsed and executed synchronously in a single pass -- there is no separate hydration
+step. In a Nuxt SSR app, the exact same end-of-body position would run only *after*
+Vue hydrates, which happens after the JS bundle has downloaded and parsed -- a
+materially longer gap than the reference's single synchronous parse. Copying the
+reference's literal script *position* would have produced a visibly worse result (a
+real flash of the wrong theme for a returning dark-mode visitor) than the reference
+itself has. Moving the logic earlier, into a blocking `<head>` script, is what makes
+the *observable result* -- no visible flash for same-session-preference visitors --
+actually match.
+
+**Decided by:** Suzan (msg 278 asked to keep the reference's literal body-end position;
+msg 281 reversed that after Ford's explanation of the hydration-timing gap; msg 283
+confirmed the head-script approach stays, and that this file should exist). Not a
+technical call Ford made alone -- flagged, discussed, and the final call is Suzan's,
+on the record here.
+
+**Implementation note:** the inline script and `composables/useTheme.ts` share the
+exact same localStorage key strings (`jocc-theme`, `jocc-corners`) by literal
+duplication, not by convention -- if one changes, the other must too. The composable
+no longer applies the stored preference itself; it only reads whatever the inline
+script already set (`syncFromDom()`), once Vue mounts.

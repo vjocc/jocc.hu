@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { THEME_INIT_SCRIPT } from "./utils/themeInitScript";
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-08",
   devtools: { enabled: false },
@@ -30,13 +32,13 @@ export default defineNuxtConfig({
       },
       script: [
         {
-          // Suzan msg 278: must run BEFORE paint, not after Vue hydration -- this is
-          // why it's a plain blocking <script>, not something left to
-          // composables/useTheme.ts's onMounted. Same localStorage keys/values that
-          // composable reads and writes, kept in sync by sharing the literal strings,
-          // not by convention. Deliberately tiny and dependency-free: this exact
-          // script's job is to run before anything else does.
-          innerHTML: `(function(){try{var t=localStorage.getItem('jocc-theme'),c=localStorage.getItem('jocc-corners'),r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);if(c==='soft'||c==='sharp')r.setAttribute('data-corners',c);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101113')}}catch(e){}})();`,
+          // Suzan msg 278/281/283, docs/DEVIATIONS.md #2: must run BEFORE paint, not
+          // after Vue hydration -- this is why it's a plain blocking <script>, not
+          // something left to composables/useTheme.ts's onMounted. Imported from
+          // utils/themeInitScript.ts (not retyped here) so the test in
+          // test/theme.test.ts can execute and assert on the exact deployed string,
+          // never a copy that could drift from it.
+          innerHTML: THEME_INIT_SCRIPT,
         },
       ],
       link: [
