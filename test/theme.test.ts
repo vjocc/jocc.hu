@@ -12,6 +12,29 @@ import { defineComponent, h } from "vue";
 import SegmentedControl from "../components/SegmentedControl.vue";
 import { THEME_INIT_SCRIPT } from "../utils/themeInitScript";
 
+// Suzan msg 287: the earlier "two flushPromises()" fix was wrong -- it waited for a
+// fixed number of ticks instead of the actual mechanism, which is why it came back
+// flaky. unhead (@unhead/vue/client, see node_modules/@unhead/vue/dist/client.mjs)
+// patches the root <html> attributes via createDebouncedFn(render, (fn) =>
+// setTimeout(fn, 0)) -- a REAL macrotask timer, not a microtask. flushPromises() only
+// drains microtasks, so no number of flushes can deterministically guarantee the DOM
+// patch already ran; it only "worked" when something else happened to burn a real
+// timer tick first. This waits for the actual condition (the attribute reaching the
+// expected value), backed by real timer ticks, bounded so a genuine regression still
+// fails loudly instead of hanging.
+async function waitForAttr(name: string, value: string, timeoutMs = 1000) {
+  const start = Date.now();
+  while (document.documentElement.getAttribute(name) !== value) {
+    if (Date.now() - start > timeoutMs) {
+      throw new Error(
+        `timed out waiting for <html ${name}="${value}">, got "${document.documentElement.getAttribute(name)}"`,
+      );
+    }
+    await flushPromises();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+}
+
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.setAttribute("data-theme", "light");
@@ -109,7 +132,7 @@ describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
     const darkButton = wrapper.findAll("button").find((b) => b.text() === "Sötét")!;
 
     await darkButton.trigger("click");
-    await flushPromises();
+    await waitForAttr("data-theme", "dark");
 
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
     expect(localStorage.getItem("jocc-theme")).toBe("dark");
@@ -120,7 +143,7 @@ describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
     const sharpButton = wrapper.findAll("button").find((b) => b.text() === "Éles")!;
 
     await sharpButton.trigger("click");
-    await flushPromises();
+    await waitForAttr("data-corners", "sharp");
 
     expect(document.documentElement.getAttribute("data-corners")).toBe("sharp");
     expect(localStorage.getItem("jocc-corners")).toBe("sharp");
@@ -132,16 +155,11 @@ describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
     const lightButton = wrapper.findAll("button").find((b) => b.text() === "Világos")!;
 
     await darkButton.trigger("click");
-    await flushPromises();
+    await waitForAttr("data-theme", "dark");
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
 
     await lightButton.trigger("click");
-    // Two flushes, not one: unhead's reactive <html>-attribute patch after a SECOND
-    // rapid state change needs more than one microtask tick to settle in this test
-    // environment -- confirmed by measurement (one flush left the attribute at the
-    // previous "dark" value), not copied from a tutorial.
-    await flushPromises();
-    await flushPromises();
+    await waitForAttr("data-theme", "light");
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
     expect(localStorage.getItem("jocc-theme")).toBe("light");
   });
