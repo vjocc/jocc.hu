@@ -1,0 +1,66 @@
+/* ---------- Fonts (self-hosted) ----------
+   Suzan msg 275, point 2: loaded from public/fonts/ woff2 files only, never Google
+   Fonts or any other CDN. Values and unicode-ranges are byte-for-byte identical to
+   reference/index.html (ACCEPTANCE.md: tokens must be identical, not "similar"). */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-mono-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Tokens ----------
+   Exact values from reference/index.html -- ACCEPTANCE.md requires identical hex/px
+   values, not "similar". data-theme/data-corners are the two preserved theming hooks
+   (Suzan msg 259/275): manual toggle only, no prefers-color-scheme auto-detect. */
+:root{
+  /* primitives */
+  --neutral-0:#FFFFFF; --neutral-50:#F3F2EE; --neutral-100:#E7E6E0; --neutral-200:#D6D5CE; --neutral-600:#55554F; --neutral-900:#141414;
+  --dark-950:#0E0F12; --dark-900:#101113; --dark-850:#1A1B1F; --dark-700:#2C2D33; --dark-400:#A4A4A0; --dark-50:#F2F2EE;
+  --cobalt-600:#2B38E8; --cobalt-700:#2029C4; --cobalt-300:#8C97FF; --cobalt-200:#B3BAFF; --cobalt-950:#0B0C2A;
+  --green-500:#1E9E5A;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px; --space-32:128px;
+  --radius-soft-sm:8px; --radius-soft-md:12px; --radius-soft-lg:20px;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif; --font-body:"Geist",system-ui,sans-serif; --font-mono:"Geist Mono",ui-monospace,monospace;
+  --container:1200px;
+
+  /* semantic: light */
+  --color-bg-default:var(--neutral-50); --color-bg-subtle:var(--neutral-100); --color-bg-surface:var(--neutral-0); --color-bg-inverse:var(--dark-950);
+  --color-text-default:var(--neutral-900); --color-text-muted:var(--neutral-600); --color-text-inverse:var(--dark-50); --color-text-inverse-muted:var(--dark-400);
+  --color-border-default:var(--neutral-200); --color-border-strong:var(--neutral-900);
+  --color-action-primary-bg:var(--cobalt-600); --color-action-primary-bg-hover:var(--cobalt-700); --color-action-primary-text:#FFFFFF;
+  --color-text-accent:var(--cobalt-600); --color-focus:var(--cobalt-600); --color-status-available:var(--green-500);
+  --radius-sm:var(--radius-soft-sm); --radius-md:var(--radius-soft-md); --radius-lg:var(--radius-soft-lg);
+}
+[data-theme="dark"]{
+  --color-bg-default:var(--dark-900); --color-bg-subtle:var(--dark-850); --color-bg-surface:var(--dark-850); --color-bg-inverse:#000000;
+  --color-text-default:var(--dark-50); --color-text-muted:var(--dark-400);
+  --color-border-default:var(--dark-700); --color-border-strong:var(--dark-50);
+  --color-action-primary-bg:var(--cobalt-300); --color-action-primary-bg-hover:var(--cobalt-200); --color-action-primary-text:var(--cobalt-950);
+  --color-text-accent:var(--cobalt-300); --color-focus:var(--cobalt-300);
+}
+[data-corners="sharp"]{ --radius-sm:0px; --radius-md:0px; --radius-lg:0px; }
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--color-bg-default);color:var(--color-text-default);font-family:var(--font-body);font-size:17px;line-height:1.6;transition:background .2s,color .2s}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:var(--radius-sm)}
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--space-6)}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--space-4);top:var(--space-4);background:var(--color-bg-surface);padding:var(--space-2) var(--space-4);z-index:10}
+section{padding:var(--space-24) 0}
+.bg-subtle{background:var(--color-bg-subtle)}
+@media (max-width:760px){section{padding:var(--space-16) 0}}
+
+/* The SectionHead primitive's own intro paragraph, shared verbatim by Services,
+   Packages and System (reference's `.section-head p`) -- a plain utility class, not a
+   component, since it has no behavior and no markup of its own. */
+.section-intro{margin-top:var(--space-4);color:var(--color-text-muted);font-size:19px}
