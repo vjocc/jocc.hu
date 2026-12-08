@@ -1,0 +1,176 @@
+// Suzan msg 281: no Playwright/Chromium on this box. This is a DOM-level test
+// (happy-dom, via @nuxt/test-utils + vitest), not a browser test -- it proves the
+// criterion Suzan actually asked for: clicking the toggle really changes
+// data-theme/data-corners on the root <html> element, the value is written to
+// localStorage, and a fresh load restores it. It does NOT cover actual visual
+// appearance (colors, layout, whether the toggle looks right) -- that still needs a
+// human or a real browser, and is explicitly out of scope here.
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { flushPromises } from "@vue/test-utils";
+import { defineComponent, h } from "vue";
+import SegmentedControl from "../components/SegmentedControl.vue";
+import { THEME_INIT_SCRIPT } from "../utils/themeInitScript";
+
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.setAttribute("data-corners", "soft");
+});
+
+afterEach(() => {
+  localStorage.clear();
+});
+
+describe("THEME_INIT_SCRIPT (the pre-paint <head> script, docs/DEVIATIONS.md #2)", () => {
+  // Runs the EXACT string nuxt.config.ts injects into <head> -- imported from
+  // utils/themeInitScript.ts, not retyped, so this test can't silently drift from
+  // what's actually deployed.
+  function runInitScript() {
+    // eslint-disable-next-line no-eval
+    eval(THEME_INIT_SCRIPT);
+  }
+
+  it("leaves the SSR default (light/soft) alone when nothing is stored", () => {
+    runInitScript();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(document.documentElement.getAttribute("data-corners")).toBe("soft");
+  });
+
+  it("restores a previously-saved dark/sharp preference onto the root element", () => {
+    localStorage.setItem("jocc-theme", "dark");
+    localStorage.setItem("jocc-corners", "sharp");
+
+    runInitScript();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(document.documentElement.getAttribute("data-corners")).toBe("sharp");
+  });
+
+  it("also updates the theme-color meta tag for a restored dark preference", () => {
+    const meta = document.createElement("meta");
+    meta.setAttribute("name", "theme-color");
+    meta.setAttribute("content", "#F3F2EE");
+    document.head.appendChild(meta);
+    localStorage.setItem("jocc-theme", "dark");
+
+    runInitScript();
+
+    expect(meta.getAttribute("content")).toBe("#101113");
+    document.head.removeChild(meta);
+  });
+
+  it("never throws even when localStorage/document access fails", () => {
+    // Same guarantee as the reference's own try/catch: a private-browsing visitor
+    // gets no persistence, never a broken page.
+    const original = localStorage.getItem;
+    localStorage.getItem = () => {
+      throw new Error("blocked");
+    };
+    expect(() => runInitScript()).not.toThrow();
+    localStorage.getItem = original;
+  });
+});
+
+describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
+  const Harness = defineComponent({
+    setup() {
+      const { theme, corners, setTheme, setCorners } = useTheme();
+      return { theme, corners, setTheme, setCorners };
+    },
+    render() {
+      return h("div", [
+        h(SegmentedControl, {
+          label: "Téma",
+          labelId: "lbl-theme",
+          modelValue: this.theme,
+          options: [
+            { value: "light", text: "Világos" },
+            { value: "dark", text: "Sötét" },
+          ],
+          "onUpdate:modelValue": (v: string) => this.setTheme(v as "light" | "dark"),
+        }),
+        h(SegmentedControl, {
+          label: "Sarkok",
+          labelId: "lbl-corners",
+          modelValue: this.corners,
+          options: [
+            { value: "soft", text: "Kerek" },
+            { value: "sharp", text: "Éles" },
+          ],
+          "onUpdate:modelValue": (v: string) => this.setCorners(v as "soft" | "sharp"),
+        }),
+      ]);
+    },
+  });
+
+  it("a real click on 'Sötét' sets data-theme=dark on <html> AND persists it to localStorage", async () => {
+    const wrapper = await mountSuspended(Harness);
+    const darkButton = wrapper.findAll("button").find((b) => b.text() === "Sötét")!;
+
+    await darkButton.trigger("click");
+    await flushPromises();
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(localStorage.getItem("jocc-theme")).toBe("dark");
+  });
+
+  it("a real click on 'Éles' sets data-corners=sharp on <html> AND persists it", async () => {
+    const wrapper = await mountSuspended(Harness);
+    const sharpButton = wrapper.findAll("button").find((b) => b.text() === "Éles")!;
+
+    await sharpButton.trigger("click");
+    await flushPromises();
+
+    expect(document.documentElement.getAttribute("data-corners")).toBe("sharp");
+    expect(localStorage.getItem("jocc-corners")).toBe("sharp");
+  });
+
+  it("clicking back to 'Világos' after 'Sötét' flips the root attribute back", async () => {
+    const wrapper = await mountSuspended(Harness);
+    const darkButton = wrapper.findAll("button").find((b) => b.text() === "Sötét")!;
+    const lightButton = wrapper.findAll("button").find((b) => b.text() === "Világos")!;
+
+    await darkButton.trigger("click");
+    await flushPromises();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+
+    await lightButton.trigger("click");
+    // Two flushes, not one: unhead's reactive <html>-attribute patch after a SECOND
+    // rapid state change needs more than one microtask tick to settle in this test
+    // environment -- confirmed by measurement (one flush left the attribute at the
+    // previous "dark" value), not copied from a tutorial.
+    await flushPromises();
+    await flushPromises();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(localStorage.getItem("jocc-theme")).toBe("light");
+  });
+});
+
+describe("full round trip: click, then simulate a fresh load (init script re-runs)", () => {
+  it("a theme chosen by clicking survives a simulated reload", async () => {
+    const wrapper = await mountSuspended(
+      defineComponent({
+        setup() {
+          const { setTheme } = useTheme();
+          return { setTheme };
+        },
+        render() {
+          return h("button", { onClick: () => this.setTheme("dark") }, "toggle");
+        },
+      }),
+    );
+
+    await wrapper.find("button").trigger("click");
+    expect(localStorage.getItem("jocc-theme")).toBe("dark");
+
+    // Simulate a fresh page load: the SSR default is re-applied first (as it always
+    // is on a real new request), THEN the init script runs against whatever is now in
+    // localStorage -- exactly the sequence a real reload produces.
+    document.documentElement.setAttribute("data-theme", "light");
+    // eslint-disable-next-line no-eval
+    eval(THEME_INIT_SCRIPT);
+
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+  });
+});
