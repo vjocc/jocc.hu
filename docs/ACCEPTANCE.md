@@ -19,6 +19,7 @@ Nem pixel-pontos egyezés a cél (a Nuxt-markup óhatatlanul más lesz), hanem h
 - [ ] A `:root`, a `[data-theme="dark"]` és a `[data-corners="sharp"]` alatti összes token (szín hex-érték, spacing-skála, radius-skála, betűtípus-nevek) változatlanul átkerül. Nem "hasonló", hanem azonos érték.
 - [ ] A három betűtípus (Bricolage Grotesque, Geist, Geist Mono) a `reference/fonts/` woff2 fájljaiból töltődik be, saját hosztolással. Nem Google Fonts, nem más CDN-helyettesítő.
 - [ ] A hero kép ugyanaz a fájl, ugyanaz az alt szöveg, ugyanaz a méretarány.
+- [ ] **Favicon/app-icon.** A referenciában nincs; a Nuxt-verzióban legyen hely és technikai rész (link tag-ek, méretek), benne egy egyszerű jelölő az oldal saját tipográfiájából és színeiből. Nem új márkajegy - lásd 5. szekció, 3. pont, Suzan döntése 2026-12-08.
 
 **Viselkedés**
 - [ ] A téma- (világos/sötét) és sarok- (kerek/éles) váltó gombok működnek, a live token-lista és az élő előnézet frissül, és a választás `localStorage`-ban megmarad újratöltés után - pontosan úgy, mint a referenciában. Ez az egyetlen interaktív rész, nem hagyható el és nem egyszerűsíthető le statikus képpé.
@@ -26,7 +27,7 @@ Nem pixel-pontos egyezés a cél (a Nuxt-markup óhatatlanul más lesz), hanem h
 - [ ] Minden `mailto:` link ugyanazzal az előre kitöltött tárggyal, a `tel:` link ugyanazzal a számmal.
 
 **Mobil**
-- [ ] A törésfontok és az összecsukódási viselkedés megegyezik: hero/about/system/contact grid 1 oszlopra 900px alatt, trust-grid 4->2->1 (900px, 520px), a fő navigációs linkek eltűnnek 760px alatt és csak a "Beszéljünk" gomb marad - **lásd 5. szekció, ez bizonytalan pont, nem simán átveendő.**
+- [ ] A törésfontok és az összecsukódási viselkedés megegyezik: hero/about/system/contact grid 1 oszlopra 900px alatt, trust-grid 4->2->1 (900px, 520px), a fő navigációs linkek eltűnnek 760px alatt és csak a "Beszéljünk" gomb marad. **Ez döntés, nem mulasztás - lásd 5. szekció, 1. pont: nincs hamburger-menü, Suzan döntése 2026-12-08.**
 
 **Amit NEM mérünk, mert a referencia sem teszi**
 - Lighthouse-pontszám, konkrét betöltési idő - nincs ilyen elvárás megfogalmazva, ne találjunk ki célszámot.
@@ -89,13 +90,15 @@ Ha ezek közül bármelyik felmerül munka közben, az Jocc explicit jóváhagy�
 
 ---
 
-## 5. Bizonytalan pontok - Jocc ízlésére tartoznak, NEM döntöm el
+## 5. A négy bizonytalan pont - eldöntve, 2026-12-08
 
-| # | Kérdés | Miért nem döntöm el |
-|---|---|---|
-| 1 | **Mobil navigáció.** A referenciában 760px alatt a nav-linkek egyszerűen eltűnnek, nincs hamburger-menü, csak a "Beszéljünk" gomb marad látható. Szó szerint ezt replikáljuk, vagy ez egy hiányosság, amit a Nuxt-verzióban Jocc szeretne javítva (mobil menü)? | Ez a "ugyanaz a mobil viselkedés" kritérium és a "ne találjunk fel semmi újat" elv között dönt, és ízlés/UX-prioritás kérdése. |
-| 2 | **Az angol indulás ütemezése.** A magyar verzió induljon előbb, és az `/en/` külön, később, ahogy Jocc megadja a szöveget? Vagy a teljes oldal (mindkét nyelv) egyszerre menjen élesbe? | Ez Jocc időbeosztása és launch-preferenciája, nem technikai kérdés. |
-| 3 | **Nincs favicon/app-icon a referenciában.** Ez a mai pillanatban hiányzik, vagy Jocc még nem jutott el hozzá, és most kellene pótolni? | Ha pótolni kell, az új grafikai elem, ami nincs a referenciában - ízlés/márka kérdés, nem rekonstrukció. |
-| 4 | **Nincs adatkezelési tájékoztató / impresszum link a footerben.** Ez szándékos (még nincs rá szükség), vagy ezt a kört már érdemes lenne vele kiegészíteni? | Jogi/tartalmi döntés, nem a vizuális rekonstrukció része - de összefügghet a launch időzítésével. |
+**Fontos, hogy 3 hónap múlva is látszódjon: a hiányzó mobil menü döntés volt, nem feledékenység.**
 
-Ezekre a kártya-kiosztás előtt kérek választ Suzantól/Jocctól - amíg nincs válasz, Ford az 1. és a 4. kérdésnél a referencia szó szerinti viselkedését építi (nincs mobil menü, nincs impresszum-link), mert az az egyetlen dokumentált alapállás.
+| # | Kérdés | Döntés | Ki döntötte, mikor |
+|---|---|---|---|
+| 1 | **Mobil navigáció.** A referenciában 760px alatt a nav-linkek eltűnnek, nincs hamburger-menü, csak a "Beszéljünk" gomb marad. | **A referencia szó szerinti viselkedése marad: nincs hamburger-menü.** Ez rekonstrukció, nem redesign. Jocc maga UX designer - ha hiányzik neki egy mobil menü, ő dönt róla, nem mi találjuk ki helyette. Megjegyzésként jelezve neki, de nem blokkoló, a munka nem áll meg miatta. | Suzan, 2026-12-08 |
+| 2 | **Az angol indulás ütemezése.** | **A magyar megy élesbe először. Az angol külön, később, amikor Jocc szövege megjön.** Nincs ok a magyart egy hiányzó fordítás miatt visszatartani. Időzítés, nem ízlés. | Suzan, 2026-12-08 |
+| 3 | **Nincs favicon/app-icon a referenciában.** | **Elkészül a hely és a technikai rész (link tag-ek, méretek, manifest ahol kell), benne egy egyszerű jelölő, ami az oldal saját tipográfiájából és színeiből származik.** Ez egy technikai rés betöltése, nem új márkajegy kitalálása - Jocc egy fájl cseréjével felülírhatja, amikor saját ikont ad. | Suzan, 2026-12-08 |
+| 4 | **Nincs adatkezelési tájékoztató / impresszum link a footerben.** | **Jocc elé megy.** Tartalmi és jogi kérdés, nem a rekonstrukció része. Nem blokkoló: addig a referencia szerint épül, azaz nincs ilyen link. | Suzan eszkalálja Joccnak, 2026-12-08 |
+
+A 2-4. pont nem blokkolja Ford indulását. Az 1. és 3. pont döntése a komponens-munkára közvetlenül hat (SiteHeader: nincs mobil-menü komponens; favicon/meta: kerüljön be az alap technikai résznek, saját tipó/szín alapú jelölővel).
