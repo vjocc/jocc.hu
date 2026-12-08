@@ -22,13 +22,26 @@
    declared unicode-range): U+0151/U+0171/U+0150/U+0170 (ő/ű/Ő/Ű) are all present,
    mapped to ohungarumlaut/uhungarumlaut/Ohungarumlaut/Uhungarumlaut. Same unicode-range
    as the sibling Geist Mono/Bricolage latin-ext files below (same Unicode block, not a
-   per-family guess). */
+   per-family guess).
+
+   The plain "latin" Geist Sans faces below ALSO now carry an explicit unicode-range
+   (same range as Geist Mono's own plain-latin face) -- caught by Suzan, not obvious
+   from the glyph check above. In the reference, Geist Sans had exactly one face per
+   weight, no range needed. Adding the latin-ext face on top changed that: a face with
+   NO unicode-range matches every character, including U+0151, and because it comes
+   SECOND in source order, it -- not the latin-ext face -- won for every character the
+   two faces both matched, so the glyph fix never actually reached the page. Fixed by
+   giving intent priority over source order: the plain face's range now explicitly
+   excludes what latin-ext already owns, so there is exactly one correct face per
+   character regardless of rule order. See docs/DEVIATIONS.md #1 and
+   test/font-unicode-range.test.ts, which asserts this directly (which face wins for
+   each Hungarian codepoint), not just that the files/glyphs exist. */
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/geist-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/geist-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/geist-mono-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}

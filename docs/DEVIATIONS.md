@@ -46,6 +46,22 @@ trusting the declared unicode-range or assuming a successful download means the 
 are present -- and confirming U+0151/U+0171/U+0150/U+0170 (ő/ű/Ő/Ű) all map to real
 glyphs (`ohungarumlaut`/`uhungarumlaut`/`Ohungarumlaut`/`Uhungarumlaut`).
 
+**Addendum (Suzan msg 285, 2026-12-08):** the glyph check above proved the files were
+correct but not that the browser would ever select them. The reference has exactly one
+Geist Sans `@font-face` per weight, with no `unicode-range` -- correct there, since
+there's only one face to choose from. Adding the latin-ext face on top of that, without
+also giving the pre-existing plain-latin face an explicit range, meant the range-less
+plain-latin face (matching every character, including U+0151) won the cascade for every
+character the two faces both covered, since it sits after the latin-ext face in source
+order and CSS resolves same-family/weight ties by last-match-wins. The latin-ext files
+were therefore never actually used by the browser. Fix: `assets/css/tokens.css`'s three
+plain-latin Geist Sans faces (400/500/600) now carry the same `unicode-range` Geist
+Mono's own plain-latin face already uses in this same file -- intent expressed as range,
+not as order. This `unicode-range` addition is part of this same font deviation/request,
+not a separate one. Verified by `test/font-unicode-range.test.ts`, which parses the real
+`tokens.css` and replays the browser's last-match-wins rule directly, asserting which
+face *wins* for each Hungarian codepoint -- not that a file exists or a glyph is present.
+
 ## 2. Theme/corners preference applied via a pre-paint `<head>` script, not an
    end-of-body script (SSR timing, not a content change)
 
