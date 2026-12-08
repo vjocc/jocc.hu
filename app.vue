@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const { t } = useI18n();
-const { restore } = useTheme();
+const { syncFromDom } = useTheme();
 
-// Reference's own script runs at the end of body, after the light/soft-default markup
-// has already painted -- onMounted here reproduces that same timing for the
-// localStorage-restored preference (composables/useTheme.ts).
-onMounted(() => restore());
+// Suzan msg 278: the pre-paint inline script (nuxt.config.ts) already applied the
+// stored preference directly to <html> before this component ever mounts -- this
+// only pulls Vue's own reactive state into agreement with that, never the other way
+// around (composables/useTheme.ts).
+onMounted(() => syncFromDom());
 
 useHead({
   title: t("meta.title"),

@@ -19,16 +19,26 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      // data-theme/data-corners start matching the reference's own hardcoded default
-      // (light/soft) on every SSR render -- the theme composable (useTheme.ts) only
-      // adjusts them client-side from localStorage, same timing as the reference's own
-      // end-of-body script (Suzan msg 275, point 1: no OS-based auto dark mode, manual
-      // toggle only, default light).
+      // data-theme/data-corners default light/soft on every SSR render -- the inline
+      // script below (Suzan msg 278) overwrites these, synchronously, before the
+      // browser paints anything, if a stored preference says otherwise. No
+      // OS-based prefers-color-scheme auto-detect, manual toggle only (Suzan msg 275).
       htmlAttrs: {
         lang: "hu",
         "data-theme": "light",
         "data-corners": "soft",
       },
+      script: [
+        {
+          // Suzan msg 278: must run BEFORE paint, not after Vue hydration -- this is
+          // why it's a plain blocking <script>, not something left to
+          // composables/useTheme.ts's onMounted. Same localStorage keys/values that
+          // composable reads and writes, kept in sync by sharing the literal strings,
+          // not by convention. Deliberately tiny and dependency-free: this exact
+          // script's job is to run before anything else does.
+          innerHTML: `(function(){try{var t=localStorage.getItem('jocc-theme'),c=localStorage.getItem('jocc-corners'),r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);if(c==='soft'||c==='sharp')r.setAttribute('data-corners',c);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101113')}}catch(e){}})();`,
+        },
+      ],
       link: [
         // Suzan msg 275 / ACCEPTANCE.md: self-hosted preload hints for the two fonts
         // used above the fold (hero h1 = Bricolage, body/lead = Geist 400) -- the

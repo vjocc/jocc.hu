@@ -5,24 +5,30 @@ const THEME_KEY = "jocc-theme";
 const CORNERS_KEY = "jocc-corners";
 
 /**
- * Suzan msg 275, point 1: the theme/corners switch behaves EXACTLY as the reference's
- * own end-of-body script -- manual toggle only, defaulting to light/soft, no
- * `prefers-color-scheme` auto-detect. If Nuxt/a module ever defaulted to OS-based dark
- * mode, that default is what gets overridden here, not this requirement.
+ * Suzan msg 275 (point 1) + msg 278 (correction): the theme/corners switch is a
+ * manual toggle only, defaulting to light/soft, no `prefers-color-scheme`
+ * auto-detect -- if Nuxt/a module ever defaulted to OS-based dark mode, that default
+ * is what gets overridden here, not this requirement.
  *
- * `useState` (not a plain ref) so SSR renders the same light/soft default every time
- * (matching nuxt.config.ts's static `app.head.htmlAttrs`) -- `restore()` only runs
- * client-side, after mount, exactly the same timing the reference's own script has
- * (its script tag runs at the end of body, after the initial markup -- already
- * hardcoded to light/soft -- has painted). This is a faithful reproduction of that
- * timing, not an improvement on it and not a regression: the reference itself briefly
- * shows the light default before a returning dark-mode visitor's script flips it.
+ * Suzan's correction on HOW the stored preference gets applied: an earlier version of
+ * this composable restored the preference in `onMounted`, which runs AFTER Vue
+ * hydration -- i.e. after the browser has already painted the SSR-rendered light/soft
+ * default. That's a real flash-of-wrong-theme for a returning dark-mode visitor, and
+ * worse than the reference's own version of the same risk (the reference's end-of-body
+ * script still runs during the single synchronous initial parse of one static file;
+ * Nuxt hydration runs only after the JS bundle has downloaded and parsed, a materially
+ * longer gap). Fixed with the standard pre-paint pattern: a plain, blocking inline
+ * script in <head> (nuxt.config.ts `app.head.script`) reads localStorage and sets
+ * `data-theme`/`data-corners` on <html> (and the theme-color meta) BEFORE the browser
+ * paints anything -- same localStorage keys and values this file writes, so the two
+ * stay in sync by construction, not by convention.
  *
- * `data-theme`/`data-corners` on <html> and the <meta name="theme-color"> value (the
- * one non-CSS side effect of a theme switch in the reference) are both driven through
- * `useHead`, not raw `document.documentElement.setAttribute` calls -- the idiomatic
- * Nuxt way to patch <html> attributes and <head> tags reactively, SSR-safe by
- * construction.
+ * Because that inline script already set the real DOM attributes by the time Vue
+ * mounts, this composable's job on mount is `syncFromDom()` -- read the attribute the
+ * inline script already applied into the reactive ref, so Vue's state matches reality
+ * instead of overwriting it back to the SSR default. It deliberately does NOT read
+ * localStorage itself on mount; the inline script is the single source of truth for
+ * the initial value, this composable only takes over for subsequent user clicks.
  */
 export function useTheme() {
   const theme = useState<ThemeValue>("jocc-theme-state", () => "light");
@@ -62,17 +68,13 @@ export function useTheme() {
     persist(CORNERS_KEY, value);
   }
 
-  function restore() {
-    if (typeof window === "undefined") return;
-    try {
-      const storedTheme = localStorage.getItem(THEME_KEY);
-      const storedCorners = localStorage.getItem(CORNERS_KEY);
-      if (storedTheme === "light" || storedTheme === "dark") theme.value = storedTheme;
-      if (storedCorners === "soft" || storedCorners === "sharp") corners.value = storedCorners;
-    } catch {
-      // Same silent no-op as above -- no stored preference is not an error.
-    }
+  function syncFromDom() {
+    if (typeof document === "undefined") return;
+    const domTheme = document.documentElement.getAttribute("data-theme");
+    const domCorners = document.documentElement.getAttribute("data-corners");
+    if (domTheme === "light" || domTheme === "dark") theme.value = domTheme;
+    if (domCorners === "soft" || domCorners === "sharp") corners.value = domCorners;
   }
 
-  return { theme, corners, setTheme, setCorners, restore };
+  return { theme, corners, setTheme, setCorners, syncFromDom };
 }
