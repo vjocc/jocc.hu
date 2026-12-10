@@ -35,16 +35,30 @@ function refresh() {
   });
 }
 
-const { theme, corners } = useTheme();
-// `flush: "post"` + nextTick: the attribute change (useHead) and this watcher are two
-// independent reactive systems triggered by the same theme/corners refs -- this
-// ordering gives useHead's DOM patch a chance to land before we read it back.
-watch([theme, corners], async () => {
-  await nextTick();
-  refresh();
-}, { flush: "post" });
+// Suzan msg 291 / Trillian's find: the earlier `watch([theme, corners], { flush:
+// "post" }) + await nextTick()` was wrong for the same reason the theme-toggle test
+// was flaky (see reference_unhead_dom_patch_is_macrotask memory / test/theme.test.ts)
+// -- nextTick resolves on a microtask, but @unhead/vue writes data-theme/data-corners
+// via a REAL setTimeout(fn, 0) macrotask. All pending microtasks always drain before
+// the next macrotask runs, so refresh() ran deterministically BEFORE the attribute it
+// reads had actually changed -- not a rare race, a guaranteed-stale read every time
+// (confirmed with a failing test before this fix, see test/token-list-timing.test.ts).
+//
+// Fix: react to the actual DOM mutation instead of guessing how many ticks it takes.
+// This also means TokenList no longer needs to know theme/corners refs exist at all --
+// it only cares that the attribute it reads has changed, regardless of what wrote it.
+let observer: MutationObserver | undefined;
 
-onMounted(refresh);
+onMounted(() => {
+  refresh();
+  observer = new MutationObserver(refresh);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme", "data-corners"],
+  });
+});
+
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>
