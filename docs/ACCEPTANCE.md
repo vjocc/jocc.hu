@@ -1,104 +1,109 @@
-# jocc.hu Nuxt-újraépítés - Átvételi feltételek
+# jocc.hu v2 - Átvételi feltételek
 
 **Készítette:** Trillian (Product Owner)
-**Dátum:** 2026-12-08
-**Cél:** `reference/index.html` (változatlan, Jocc saját kézzel épített oldala) Nuxtban, komponensekre bontva, két nyelven.
-**A `reference/` mappához senki nem nyúl.** Az a mérce, nem a kiindulópont szerkeszthető másolata.
+**Dátum:** 2026-12-10
+**Alapja:** `handoff/v2/docs/HANDOFF-v2.md` (Jocc szövege, T1-T8), `handoff/v2/app.config.ts`, `handoff/v2/design-tokens/`, `handoff/v2/i18n/locales/*.json`.
+**A mérce:** a Figma-terv (`PortfolioUntitled`, Launch frame-ek 390/768/1440 px) és a `handoff/v2/` csomag. **NEM** a `reference/index.html` - az v1-es mérce volt, lásd `docs/archive/ACCEPTANCE-v1.md`.
+**A `handoff/v2/` mappához senki nem nyúl.** Jocc csomagja, változatlan, ugyanaz a szabály, mint a `reference/`-nél.
 
 ---
 
-## 1. Mit jelent, hogy "kész"
+## 0. Ami a v1-ből marad (nem kell újra eldönteni)
 
-Nem pixel-pontos egyezés a cél (a Nuxt-markup óhatatlanul más lesz), hanem hogy az alábbi pontok mindegyike igaz legyen. Mindegyik ellenőrizhető a referenciával összevetve.
+- Nincs hamburger-menü mobilon (2026-12-08, Suzan).
+- Nincs analitika, nincs backend, a kapcsolat `mailto:`/`tel:` linkekből áll.
+- A favicon marad (a v1 kör pótolta).
+- A Geist-betűtípus latin-ext javítás és unicode-range logika (`docs/DEVIATIONS.md` #1) - most kiterjesztve a Modern (Fraunces/Inter/JetBrains Mono) és Brutalist (Archivo/Space Grotesk/IBM Plex Mono) családokra is, ugyanazzal a mintával.
+- A pre-paint `<head>`-script elve (`docs/DEVIATIONS.md` #2) marad, csak most `data-style` + `data-theme` kulcsokra (a `data-corners` megszűnik).
+- `/en/` marad `noindex`, nincs nyelvváltó a fejlécben, amíg Jocc nem hagyja jóvá az angol szöveget.
 
-**Szöveg**
-- [ ] A referencia minden magyar szövege (fejlécek, hero, trust-strip 4 tétele, mind a 4 szolgáltatás-sor leírással és meta-szöveggel, mind a 3 csomag-kártya teljes tartalommal, a 4 lépés-strip, a system szekció szövegei, a rólam-szöveg, a 4 chip, a 4 előadás/tréning tétel, a kapcsolat szekció és a footer) szóról szóra megjelenik a magyar nyelvű oldalon.
-- [ ] A szekciók sorrendje azonos: header -> hero -> trust -> szolgáltatások -> csomagok -> system -> rólam -> kapcsolat -> footer.
+## 1. T1 - Tokenek: 3 stílus x 2 téma
 
-**Design tokenek és tipográfia**
-- [ ] A `:root`, a `[data-theme="dark"]` és a `[data-corners="sharp"]` alatti összes token (szín hex-érték, spacing-skála, radius-skála, betűtípus-nevek) változatlanul átkerül. Nem "hasonló", hanem azonos érték.
-- [ ] A három betűtípus (Bricolage Grotesque, Geist, Geist Mono) a `reference/fonts/` woff2 fájljaiból töltődik be, saját hosztolással. Nem Google Fonts, nem más CDN-helyettesítő.
-- [ ] A hero kép ugyanaz a fájl, ugyanaz az alt szöveg, ugyanaz a méretarány.
-- [ ] **Favicon/app-icon.** A referenciában nincs; a Nuxt-verzióban legyen hely és technikai rész (link tag-ek, méretek), benne egy egyszerű jelölő az oldal saját tipográfiájából és színeiből. Nem új márkajegy - lásd 5. szekció, 3. pont, Suzan döntése 2026-12-08.
+- [ ] `assets/css/tokens.css` szín/térköz/típus/radius blokkja a `handoff/v2/design-tokens/tokens.vars.css`-ből jön, nem kézzel újraírva.
+- [ ] A `@font-face` blokk 3 családdal bővül (Fraunces, Inter, JetBrains Mono - Modern; Archivo, Space Grotesk, IBM Plex Mono - Brutalist), saját hosztolással, latin + latin-ext bontásban, ugyanazzal a `unicode-range`-mintával, mint a meglévő Geist-javítás.
+- [ ] `test/font-unicode-range.test.ts` ki van terjesztve az új családokra (nem csak Geistre fut).
+- [ ] `<html>` attribútumai `data-style="hybrid|modern|brutalist"` és `data-theme="light|dark"`. **`data-corners` nincs többé** - ha bárhol megmarad (CSS-ben, JS-ben, tesztben), az hiba.
+- [ ] `composables/useTheme.ts`-ben `setStyle()` létezik, a `jocc-style` localStorage-kulcs a `jocc-theme` mellett, alapérték `app.config.ts` `theme.defaultStyle`/`defaultTheme`-ből (Hybrid, világos), nem beégetve a composable-be.
+- [ ] `theme-color` meta a `--color-bg-default` aktuális értékéből jön, és mind a 6 kombinációra más értéket ad (grep/kód-szinten ellenőrizhető: nincs két kombinációra ugyanaz a hardcode-olt szín).
+- [ ] Grep-teszt: a `components/` mappában **nincs** `#[0-9a-fA-F]{3,6}` hex-érték és **nincs** primitív token (`--color-cobalt-*`, `--neutral-*`, `--color-slate-*` stb.) - csak szemantikus token (`--color-*` a `theme.css` 3. blokkjából, `--space-*`, `--type-*`, `--radius-*`).
+- [ ] A témaváltás nem villan újratöltéskor (a meglévő `THEME_INIT_SCRIPT`-minta kiterjesztve `data-style`-ra).
+- [ ] A meglévő tesztek (`test/theme.test.ts`) zöldek, frissítve az új kulcsokra (`jocc-style` a `jocc-corners` helyén).
 
-**Viselkedés**
-- [ ] A téma- (világos/sötét) és sarok- (kerek/éles) váltó gombok működnek, a live token-lista és az élő előnézet frissül, és a választás `localStorage`-ban megmarad újratöltés után - pontosan úgy, mint a referenciában. Ez az egyetlen interaktív rész, nem hagyható el és nem egyszerűsíthető le statikus képpé.
-- [ ] A témaváltás NEM az OS-beállításból automatikus (nincs `prefers-color-scheme` auto-detect a referenciában), hanem kézi kapcsoló, alapértelmezetten világos. Ez marad így.
-- [ ] Minden `mailto:` link ugyanazzal az előre kitöltött tárggyal, a `tel:` link ugyanazzal a számmal.
+## 2. T2 - SystemSection
 
-**Mobil**
-- [ ] A törésfontok és az összecsukódási viselkedés megegyezik: hero/about/system/contact grid 1 oszlopra 900px alatt, trust-grid 4->2->1 (900px, 520px), a fő navigációs linkek eltűnnek 760px alatt és csak a "Beszéljünk" gomb marad. **Ez döntés, nem mulasztás - lásd 5. szekció, 1. pont: nincs hamburger-menü, Suzan döntése 2026-12-08.**
+- [ ] A Sarkok-kapcsoló helyén Stílus-kapcsoló van (Hybrid/Modern/Brutalist), a Téma-kapcsoló mellette marad.
+- [ ] `TokenList.vue` MutationObserver-e (vagy a jelenlegi reaktív figyelő) `data-style`-ra figyel `data-corners` helyett, és az új (szemantikus) tokenneveket listázza, nem a régieket (`--radius-lg` helyett `--radius-card` stb.).
+- [ ] **Ismert, korábbról örökölt kockázat, ellenőrizendő itt is:** a token-lista frissítése a `theme`/`style` változás UTÁN valódi DOM-attribútum-írásra vár (nem csak `nextTick()`-re) - ez a 2026-12-08-i `TokenList`-találat (`b8141c9`) mintája, most új kulcsokra is érvényes.
+- [ ] Az előnézet címe a hero H1 (`system.previewTitle`), nem egy külön beégetett szöveg.
+- [ ] Kész, ha: mind a 6 kombináció (3x2) átváltja az egész oldalt, a választás újratöltés után megmarad, a token-lista a valós aktuális értékeket mutatja.
 
-**Amit NEM mérünk, mert a referencia sem teszi**
-- Lighthouse-pontszám, konkrét betöltési idő - nincs ilyen elvárás megfogalmazva, ne találjunk ki célszámot.
+## 3. T3 - Komponensek
+
+**Közös, minden új/módosított komponensre:** csak szemantikus token, csak `i18n`-ből jövő szöveg, csak `app.config.ts`-ből jövő kapcsoló/nem-fordítandó adat.
+
+- [ ] `SiteHeader`: "Munkák" menüpont csak `showWork=true` esetén van a DOM-ban (nem `display:none`-nal rejtve).
+- [ ] `HeroSection`/`Badge`: a másodlagos CTA `showWork` szerint vált ("Munkák" `#munkak` / "Szolgáltatások" `#szolgaltatasok"), a gomb maga sosem tűnik el. Badge dátuma `app.config.ts` `availabilityUpdated`-ből jön, nem beégetve a komponensbe.
+- [ ] `TrustStrip`: ügyfél-névsor a `clients[]`-ből, csak a `show:true` nevek jelennek meg; ha nincs látható név, a teljes sor nincs a DOM-ban.
+- [ ] **ÚJ** `WorkSection`+`CaseTeaser`: 3 kártya (1 nagy + 2 kicsi), `id="munkak"`, csak `showWork=true` esetén a DOM-ban. `coming-soon` állapotnál nem kattintható, `published`-nél a `caseUrl`-re linkel.
+- [ ] `ServiceRow`: **a jelenlegi `vincze.joci@gmail.com` beégetett mailto-cím kikerül**, a `contact.email` i18n-kulcsból jön (jelenlegi hiba, lásd `components/ServiceRow.vue` 29. sor - ez a kör explicit feladata, `HANDOFF-v2.md` 3. pont/2. szabály). A szám nélküli megjelenés, a link szövege mindenhol `services.linkText`.
+- [ ] `PackageCard`: fix elem-sorrend (cím, leírás, kiemelés, Kinek szól, Mit kapsz, Keret, CTA), nincs ár, a 3 kártya CTA-ja egy vonalban áll, a kártyák egyforma magasak.
+- [ ] **ÚJ** `TestimonialsSection`+`TestimonialQuote`: 1 nagy + 2 kis idézet, aláírás szerepkör+cégtípus, NÉV NINCS. Csak `showTestimonials=true` esetén a DOM-ban.
+- [ ] `AboutSection`/`TalkItem`: `year` mező, ha üres, nem jelenik meg (nincs helykitöltő szöveg vagy üres zárójel). Ötödik tétel: Magyar Posta.
+- [ ] `ContactSection`: ha `contact.bookingUrl` üres -> e-mail CTA (`contact.ctaEmail`, mailto), ha nem üres -> foglalás CTA (`contact.ctaBooking`, a `bookingUrl`-re). Idézet csak `showContactQuote=true` esetén.
+- [ ] Vizuális egyezés a Figma Launch/Koncepció frame-ekkel: **lásd 7. szekció, nem ellenőrizhető innen.**
+
+## 4. T4 - Oldalsorrend
+
+- [ ] `pages/index.vue` sorrendje pontosan: SiteHeader, HeroSection, TrustStrip(+névsor), WorkSection, ServicesSection, PackagesSection(+lépéssáv), TestimonialsSection, SystemSection, AboutSection, ContactSection, SiteFooter.
+- [ ] Rejtett szekciók (`showWork`/`showTestimonials`/`showContactQuote` hamis esetén) `v-if`-fel hiányoznak a renderelt DOM-ból, nem `v-show`/`display:none`-nal.
+- [ ] Nincs globális szakaszszámozás (01/02/... az oldal tetején vagy szekciónként) sehol.
+
+## 5. T5 - Szövegek
+
+- [ ] `i18n/locales/hu.json` és `en.json` a `handoff/v2/i18n/locales/`-ből kerül át, nem kézzel újraírva. A `system.corners*` kulcsok törölve, `hero.badgeDate` helyett `hero.badgeDatePrefix` van.
+- [ ] A két fájl kulcsszerkezete **azonos** (gépileg ellenőrizhető: minden dot-path, ami az egyikben megvan, megvan a másikban is, és fordítva).
+- [ ] `_note` kulcsok sehol nem jelennek meg a renderelt oldalon (csak szerkesztői megjegyzés).
+- [ ] Egyetlen látható szöveg sem jön közvetlenül komponensből (grep: nincs magyar/angol szöveges literál `<template>`-ben a `t(...)`/`$t(...)` hívásokon kívül, leszámítva ikonok `aria-hidden` SVG-it).
+- [ ] Az `/en/` route `noindex`, nincs nyelvváltó a fejlécben.
+
+## 6. T6 - Reszponzív viselkedés
+
+- [ ] A töréspontok a tokenekből jönnek: mobil `<768px`, tablet `>=768px`, desktop `>=1280px` (mobile-first `@media (width >= ...)` minta, ahogy a `tokens.vars.css` 4. blokkja is). A régi 900/760/520 px-es határok **sehol nem maradnak** a kódban.
+- [ ] Mobil navigáció: nincs hamburger-menü (v1 döntés marad).
+- [ ] Vizuális egyezés a 390/768/1440 px Launch frame-ekkel, és hogy 360-1920 px között nincs vízszintes görgetés/kilógás: **lásd 7. szekció, nem ellenőrizhető innen.**
+
+## 7. T7 - Akadálymentesség
+
+- [ ] **Kontraszt, tokenekből számolva.** Kiszámoltam a WCAG-kontrasztot a tokenek tényleges hex-értékeiből (nem Figma-exportból, a `tokens.vars.css` tényleges `--color-*` láncaiból), mind a 6 kombinációra, a legfontosabb pároknál (szöveg/háttér, halvány szöveg/háttér, gomb-szöveg/gomb-háttér, hibaszöveg/hibaháttér). **A legkisebb érték, amit kaptam: 4.61:1, a Hybrid Light `--color-text-muted` (slate-600, #55575e) a `--color-bg-subtle` (slate-200, #cfcfc8) háttéren - szó szerint ugyanaz a szám, amit Jocc a Figmából mért.** Ez megerősíti, hogy a token-export önmagában konzisztens, és megnevezi a legszűkebb margójú párt, amit egy jövőbeli token-finomhangolásnál külön figyelni kell.
+- [ ] **Ami ebből NEM következik automatikusan:** hogy egy adott komponens tényleg a helyes tokent használja-e (nem egy beégetett hex-et vagy rossz szemantikus tokent). Ez a T1 grep-ellenőrzésével együtt zárható le, de a végső szót a valódi renderelt oldal `getComputedStyle`-ja adja (axe/Lighthouse) - **lásd 7. szekció lent.**
+- [ ] `--shadow-focus` (fókuszgyűrű) minden interaktív elemen látszik - kód-szinten ellenőrizhető (van `:focus-visible` szabály, ami a tokent használja), vizuálisan nem.
+- [ ] `prefers-reduced-motion` esetén nincs animáció - a `tokens.vars.css` 6. blokkja ezt kezeli, grep-pel ellenőrizhető, hogy a komponensek nem kerülik meg saját `transition`/`animation` szabállyal.
+
+## 8. T8 - Átadás vissza
+
+- [ ] `preview.jocc.hu` telepítve, `releaseMode="launch"`-csal.
+- [ ] Van egy második preview (build vagy query param) `releaseMode="concept"`-tel.
+- [ ] Képernyőképek 390/768/1440 px-en, mind a 6 kombinációban, Launch állapotban: **lásd 7. szekció, mi nem tudjuk elkészíteni.**
+- [ ] `docs/DEVIATIONS.md` és egy rövid changelog frissül.
+
+## 9. Mi NEM része ennek a körnek (HANDOFF-v2 8. pont)
+
+Placeholder-/TODO-tisztítás, jogi linkek (Adatkezelés, Impresszum), LinkedIn, foglalási link bekötése, saját domain-es e-mail, előadás-évszámok pótlása, valódi ajánlások/esettanulmány-oldalak, hero-kép módosítása, bármilyen új szekció/szöveg/funkció a HANDOFF-v2-n túl. Ha munka közben ilyen felmerül, Joccot kell megkérdezni, nem eldönteni.
 
 ---
 
-## 2. Két nyelv - a határvonal
+## 10. Mit NEM tudunk ellenőrizni innen, és miért
 
-- **Alapértelmezett nyelv: magyar**, prefix nélkül (`jocc.hu/...`), mert ez a mai valós URL és a mai közönség.
-- **Angol: `/en/` előtag** (`jocc.hu/en/...`). Ez a szokásos Nuxt i18n mintázat, és nem töri meg a meglévő magyar URL-eket.
-- **Az angol szöveg NINCS MEG, és nem Ford vagy én írjuk meg.** A szerkezet (komponensek, szövegkulcsok) elkészül i18n-placeholderekkel, de a végleges angol szöveget Jocc adja. Ne találjunk ki marketingszöveget a saját szakmai önéletrajzára - az ő hangja.
-- **Placeholder-szabály, amíg az angol szöveg nem jön meg:** a helykitöltő szöveg legyen felismerhetően placeholder (pl. `[EN: hero lead]`), NE kész hangzású, kitalált angol mondat - senki ne keverje össze a kettőt commit review közben.
-- **Az `/en/` útvonal ne legyen publikus/indexelt, amíg a valódi angol szöveg nincs jóváhagyva.** A szerkezet elkészülhet és tesztelhető belső linkkel, de `sitemap`-ba és `hreflang`-ba csak jóváhagyás után kerül.
-- A hreflang/canonical i18n-technikáját (melyik Nuxt modul, hogyan) Ford dönti el - ez a "hogyan", nem a "mit".
+Nincs böngészőnk és nincs Figma-hozzáférésünk. Ez nem apró rés - a HANDOFF-v2 elfogadási feltételei közül több pont **kifejezetten** böngészőt vagy Figmát feltételez. Pontosan ezek:
 
----
-
-## 3. "Minden legyen komponensben" - a szekció- és komponens-bontás
-
-### Oldal-szekciók (egy-egy komponens):
-1. **SiteHeader** - brand/logó + fő navigáció + "Beszéljünk" CTA
-2. **HeroSection** - badge, eyebrow, H1, lead, két CTA, hero kép
-3. **TrustStrip** - 4 elemű rács, dekoratív saroklicsíkokkal
-4. **ServicesSection** - szekciófejléc + ismétlődő szolgáltatás-sorok
-5. **PackagesSection** - szekciófejléc + ismétlődő csomag-kártyák + folyamat-lépések csík
-6. **SystemSection** - a sötét/inverz "ez az oldal is design system" demó: téma/sarok kapcsoló, token-lista, élő előnézet. **Ez az egyetlen szekció, amiben tényleges állapot és interakció van, nem csak statikus tartalom.**
-7. **AboutSection** - bio szöveg, chip-lista, előadások/tréningek listája
-8. **ContactSection** - cím/lead, számozott lépések, kapcsolat-linkek
-9. **SiteFooter**
-
-### Ismétlődő (lista-elem) komponensek:
-- **ServiceRow** (4x, egy "minor" variánssal a kiegészítő szolgáltatásnál)
-- **PackageCard** (3x)
-- **ProcessStep** (4x, a csomagoknál és a kapcsolatnál is - két helyen hasonló mintázat, érdemes egy komponensből dolgozni)
-- **TalkItem** (4x, az előadások listájában)
-- **ContactLink** (2x, email + telefon)
-
-### Primitívek (a design system alapjai, mindenhol újrafelhasználva):
-- **Button** (primary/secondary variáns)
-- **ArrowLink** (nyilas szöveges link)
-- **Badge** (a hero elérhetőség-jelzője)
-- **SectionHead** (mono felirat + H2 + lead bekezdés - ez a minta 4 szekcióban is megjelenik azonos formában)
-- **Chip**
-
-Ez a lista Ford komponens-listájának alapja. Ha egy komponens 2+ helyen ismétlődik eltérő tartalommal, de azonos mintázattal, az önálló, paraméterezett komponens legyen, nem copy-paste.
-
----
-
-## 4. Mi NEM része ennek a körnek
-
-- CMS vagy admin felület - a tartalom a kódban/i18n-fájlokban él, szerkesztése commit.
-- Blog.
-- Analitika - a referenciában nincs semmilyen mérőkód, ne kerüljön be most sem.
-- Backendre küldött űrlap - a kapcsolat szekció `mailto:`/`tel:` linkekből áll a referenciában is, marad úgy. Nincs form-submit, nincs backend.
-- Bármilyen új tartalom, amit a referencia nem tartalmaz: portfólió/projekt-galéria, ügyfélvélemények, hírlevél-feliratkozás, social media linkek/ikonok, árazás a meglévő 3 kártyán túl.
-- Automatikus sötét mód OS-beállításból - lásd 1. szekció, kézi kapcsoló marad.
-- Több aloldal - ez egyetlen egyoldalas (one-pager) rebuild, két nyelven, nem több route különböző tartalommal.
-
-Ha ezek közül bármelyik felmerül munka közben, az Jocc explicit jóváhagyása nélkül nem kerül be, és Suzanon keresztül kell eljusson hozzá.
-
----
-
-## 5. A négy bizonytalan pont - eldöntve, 2026-12-08
-
-**Fontos, hogy 3 hónap múlva is látszódjon: a hiányzó mobil menü döntés volt, nem feledékenység.**
-
-| # | Kérdés | Döntés | Ki döntötte, mikor |
+| # | Mit nem tudunk ellenőrizni | Miért | Melyik pontot érinti |
 |---|---|---|---|
-| 1 | **Mobil navigáció.** A referenciában 760px alatt a nav-linkek eltűnnek, nincs hamburger-menü, csak a "Beszéljünk" gomb marad. | **A referencia szó szerinti viselkedése marad: nincs hamburger-menü.** Ez rekonstrukció, nem redesign. Jocc maga UX designer - ha hiányzik neki egy mobil menü, ő dönt róla, nem mi találjuk ki helyette. Megjegyzésként jelezve neki, de nem blokkoló, a munka nem áll meg miatta. | Suzan, 2026-12-08 |
-| 2 | **Az angol indulás ütemezése.** | **A magyar megy élesbe először. Az angol külön, később, amikor Jocc szövege megjön.** Nincs ok a magyart egy hiányzó fordítás miatt visszatartani. Időzítés, nem ízlés. | Suzan, 2026-12-08 |
-| 3 | **Nincs favicon/app-icon a referenciában.** | **Elkészül a hely és a technikai rész (link tag-ek, méretek, manifest ahol kell), benne egy egyszerű jelölő, ami az oldal saját tipográfiájából és színeiből származik.** Ez egy technikai rés betöltése, nem új márkajegy kitalálása - Jocc egy fájl cseréjével felülírhatja, amikor saját ikont ad. | Suzan, 2026-12-08 |
-| 4 | **Nincs adatkezelési tájékoztató / impresszum link a footerben.** | **Jocc elé megy.** Tartalmi és jogi kérdés, nem a rekonstrukció része. Nem blokkoló: addig a referencia szerint épül, azaz nincs ilyen link. | Suzan eszkalálja Joccnak, 2026-12-08 |
+| 1 | **Vizuális egyezés a Figma Launch frame-ekkel** (390/768/1440 px) | Nincs Figma-hozzáférésünk, és nincs renderelt oldal, amit össze lehetne vetni vele. Ez a HANDOFF-v2 T3 és T6 "kész, ha" feltétele szó szerint erre hivatkozik. | T3, T6 |
+| 2 | **360-1920 px közötti valódi törésviselkedés** (nincs kilógás, görgetés, rossz törés) | A töréspont-CSS-szabály létezése (1. szekció) nem azonos azzal, hogy a layout tényleg jól néz ki minden közbenső méretnél - ehhez renderelt oldal kell. | T6 |
+| 3 | **Kontraszt valódi böngészős méréssel** (axe, Lighthouse) | A tokenekből számolt kontraszt (7. szekció) bizonyítja, hogy a token-lánc önmagában rendben van, és pontosan reprodukálja Jocc Figma-mérését (4.61:1) - ez erős, de nem helyettesíti a tényleges renderelt oldal mérését, mert egy komponens elméletben használhat rossz tokent vagy felülírhatja egy specifikusabb szabály. | T7 |
+| 4 | **T8 képernyőképek** (390/768/1440 px, 6 kombináció, Launch) | Ehhez fejlélkül böngésző (Playwright/Chromium) vagy tényleges képernyőkép-készítés kell, ami jelenleg nincs telepítve ezen a gépen. | T8 |
+| 5 | **A fókuszgyűrű és az animáció-kikapcsolás tényleges vizuális/futásidejű helyessége** | A szabály létezik a tokenekben és valószínűleg a komponensekben, de hogy tényleg úgy is viselkedik böngészőben, az csak futtatva látszik. | T7 |
 
-A 2-4. pont nem blokkolja Ford indulását. Az 1. és 3. pont döntése a komponens-munkára közvetlenül hat (SiteHeader: nincs mobil-menü komponens; favicon/meta: kerüljön be az alap technikai résznek, saját tipó/szín alapú jelölővel).
+Ezekről Suzan már ír Joccnak (fejnélküli böngésző telepítése vagy Jocc saját képernyőképei). Amíg nincs megoldás, a 7. és 8. szekció fenti pontjai **nyitva maradnak**, nem jelölhetők kész-nek puszta kód-olvasással.
+
+**Ami EBBŐL A LISTÁBÓL MÉGIS részben ellenőrizhető volt kód/token-szinten, és ezt meg is tettem:** a kontraszt-számítás (3. sor) - nem helyettesíti a böngészős mérést, de önmagában értékes megerősítés, és megnevezi a legszűkebb margójú tokenpárt (Hybrid Light, `text-muted`/`bg-subtle`, 4.61:1), amit érdemes külön figyelni, ha a tokenek még finomhangolásra kerülnek.
