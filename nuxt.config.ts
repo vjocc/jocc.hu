@@ -14,12 +14,21 @@ export default defineNuxtConfig({
   // the Accept-Language-based redirect is client-side only): @nuxtjs/i18n's
   // `detectBrowserLanguage` is ON by default (redirectOn: "root"), so any visitor
   // with an English-preferring browser landed on "/" got silently redirected to
-  // "/en" -- the one locale this project explicitly keeps non-public (noindex, not
-  // in the sitemap, language switcher hidden) until Jocc approves the copy. Explicit
-  // `false` here, not a redirect blocked somewhere else, so the behavior stays
-  // declared in the one place that already owns i18n routing. Locale switching is
-  // now exclusively intentional: a click on the (currently hidden) switcher, or
-  // typing /en/ directly. See test/locale-no-auto-redirect.test.ts.
+  // "/en", a locale this project wants non-public until Jocc approves the copy.
+  // Explicit `false` here, not a redirect blocked somewhere else, so the behavior
+  // stays declared in the one place that already owns i18n routing. Locale switching
+  // is now exclusively intentional: typing /en/ directly (there is no switcher UI
+  // built yet to click).
+  //
+  // Suzan msg 308, worth stating precisely rather than asserting protections that
+  // don't exist yet (the exact nginx-comment failure class from September -- a
+  // comment claiming something is already true is worse than no comment, because
+  // someone will build on it): as of commit 39ca17b, `/en` actually carries a
+  // `noindex` robots meta (app.vue, locale-conditional), verified with a real
+  // browser in test/locale-no-auto-redirect.test.ts. "Not in the sitemap" has
+  // nothing to exclude from yet -- no sitemap module exists in this project. The
+  // language switcher isn't "hidden" so much as not built yet -- there is no
+  // switcher component anywhere in components/ to show or hide.
   i18n: {
     bundle: { optimizeTranslationDirective: false },
     locales: [
