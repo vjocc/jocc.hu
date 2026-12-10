@@ -7,12 +7,20 @@
 // a week because every previous check in this project was curl or happy-dom, never a
 // real browser navigating with a real locale.
 //
-// This test proves the actual BEHAVIOR Suzan asked for, not the config value: with an
-// English-preferring browser, the root URL stays the root URL. It needs a real build,
-// a real running server and a real browser (Playwright), not happy-dom -- there is no
-// client-side redirect to observe without an actual client. Separate file from the
-// fast happy-dom suite on purpose: this one builds and boots a real server, so it's
-// slow (closer to a minute) and meant to be run deliberately, not on every save.
+// Suzan msg 305: the SECOND half of the same problem -- /en never actually had a
+// noindex robots meta tag either (true before and after the redirect fix). Alone,
+// each is a bug; together they were exactly what the handoff's "en stays non-public
+// until Jocc approves the copy" rule meant to prevent: real visitors auto-routed to
+// a half-finished, placeholder-era page, AND search engines free to index it. Both
+// fixed and tested together, as asked, in this same file/server/browser session.
+//
+// This proves the actual BEHAVIOR, not a config value: with an English-preferring
+// browser, the root URL stays the root URL; /en carries noindex, / does not. It needs
+// a real build, a real running server and a real browser (Playwright), not happy-dom
+// -- neither the client-side redirect nor (in principle) a reactive meta tag is
+// observable without an actual client. Separate file from the fast happy-dom suite on
+// purpose: this one builds and boots a real server, so it's slow (closer to a
+// minute) and meant to be run deliberately, not on every save.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execSync } from "node:child_process";
 import { spawn, type ChildProcess } from "node:child_process";
@@ -100,6 +108,32 @@ describe("locale routing never auto-redirects on a real browser (Suzan msg 299)"
     await page.waitForTimeout(500);
 
     expect(page.url()).toBe(BASE_URL + "/en");
+
+    await context.close();
+  });
+});
+
+describe("robots meta: noindex only on /en, never on / (Suzan msg 305)", () => {
+  it("/ has no robots noindex meta -- the default locale stays indexable", async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+    const robotsCount = await page.locator('meta[name="robots"]').count();
+
+    expect(robotsCount).toBe(0);
+
+    await context.close();
+  });
+
+  it("/en carries a noindex robots meta -- it stays non-public until Jocc approves the copy", async () => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto(BASE_URL + "/en", { waitUntil: "networkidle" });
+    const content = await page.locator('meta[name="robots"]').getAttribute("content");
+
+    expect(content).toContain("noindex");
 
     await context.close();
   });
