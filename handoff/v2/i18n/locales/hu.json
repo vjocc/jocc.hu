@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "title": "Vincze József (Jocc) - UI/UX designer, design systemek",
+    "description": "Design systemek és összetett digitális felületek, fejlesztői szemmel. UI/UX tervezés, design system, Figma oktatás és frontend fejlesztés, 2006 óta.",
+    "ogTitle": "Vincze József (Jocc) - UI/UX designer",
+    "ogDescription": "Design systemek és összetett digitális felületek, fejlesztői szemmel."
+  },
+  "skipLink": "Ugrás a tartalomra",
+  "header": {
+    "brandName": "Jocc",
+    "brandSub": "VINCZE JÓZSEF",
+    "brandAria": "Jocc, Vincze József, főoldal",
+    "navAriaLabel": "Fő navigáció",
+    "navServices": "Szolgáltatások",
+    "navAbout": "Rólam",
+    "navContact": "Kapcsolat",
+    "navCta": "Beszéljünk",
+    "navWork": "Munkák"
+  },
+  "hero": {
+    "badgeText": "Elérhető, új projekteket vállalok",
+    "eyebrow": "UI/UX design / design system / fejlesztés",
+    "title": "Design systemek és összetett digitális felületek, fejlesztői szemmel.",
+    "lead": "2006 óta tervezek és fejlesztek. Pénzügyi, biztosítási és vállalati termékeken dolgozom, a Figma fájltól a működő frontendig.",
+    "ctaPrimary": "Írj nekem",
+    "ctaPrimarySubject": "Kapcsolatfelvétel a jocc.hu-ról",
+    "ctaSecondary": "Szolgáltatások",
+    "imageAlt": "Vincze József egy széken ül, és egy felhasználói felület elemeiből álló modellt rak össze.",
+    "ctaSecondaryWork": "Munkák",
+    "badgeDatePrefix": "frissítve:"
+  },
+  "trust": {
+    "items": [
+      {
+        "title": "2006 óta",
+        "desc": "Tervezek és fejlesztek digitális termékeket."
+      },
+      {
+        "title": "Pénzügy és biztosítás",
+        "desc": "Komplex digitális felületek és design systemek biztosítási és pénzügyi területen."
+      },
+      {
+        "title": "Fejlesztői háttérrel",
+        "desc": "Évekig frontend-fejlesztőként dolgoztam, ezért a terveimet a megvalósítás oldaláról is ismerem."
+      },
+      {
+        "title": "Tréning és mentorálás",
+        "desc": "Design system- és Figma-tréningeket tartottam nagyvállalati csapatoknak, design leadként designereket mentorálok."
+      }
+    ],
+    "clientsLabel": "Projektek, amelyeken dolgoztam"
+  },
+  "services": {
+    "label": "Szolgáltatások",
+    "title": "Miben segíthetek",
+    "intro": "Digitális termékeket tervezek, design systemeket építek, és fejlesztői szemlélettel segítem a megvalósítást.",
+    "linkText": "Beszéljünk róla",
+    "whoLabel": "Kinek szól",
+    "situationLabel": "Tipikus helyzet",
+    "items": [
+      {
+        "title": "Digitális terméktervezés",
+        "desc": "UX/UI-tervezés webes és mobil termékekhez, a koncepciótól a fejlesztésre kész tervekig.",
+        "mailtoSubject": "Digitális terméktervezés",
+        "who": "Ügynökségeknek csúcsidőben, akár white-label formában, és senior kapacitást kereső termékcsapatoknak.",
+        "situation": "A csapat tudja, mit kellene megépíteni, de a felhasználói igények, az üzleti célok és a fejlesztési korlátok még nem álltak össze egy közös iránnyá. Ügynökségi oldalon pedig a határidő közeleg, és kell egy tapasztalt tervező, aki önállóan viszi előre a munkát."
+      },
+      {
+        "title": "Design systemek",
+        "desc": "Audit, kialakítás, dokumentáció és továbbfejlesztés.",
+        "mailtoSubject": "Design system",
+        "who": "Nagyvállalati termékcsapatoknak (bank, biztosító, telco, SaaS) és ügynökségeknek.",
+        "situation": "Ugyanazokat a komponenseket újra és újra megtervezitek, a Figma-könyvtár és az éles felület pedig egyre kevésbé hasonlít egymásra. A fejlesztők harmadszor építik újra ugyanazt a gombot."
+      },
+      {
+        "title": "Tervtől a működő felületig",
+        "desc": "A terveket fejlesztői szemlélettel viszem tovább, és a frontend megvalósításban is részt veszek.",
+        "mailtoSubject": "Frontend megvalósítás",
+        "who": "Termékcsapatoknak és ügynökségeknek, ahol a tervezés és a frontend-fejlesztés szoros együttműködést kíván.",
+        "situation": "A terv elkészült, de az átadásnál sorra vesznek el a részletek, vagy nincs elég fejlesztői kapacitás a megvalósításhoz. Olyan partner kell, aki a tervezés és a frontend között is összefogja a munkát."
+      }
+    ],
+    "minorLabel": "Kiegészítő szolgáltatás",
+    "minor": {
+      "title": "Tanácsadás, workshopok és tréningek",
+      "desc": "Termék- és design system-problémák áttekintése, közös következő lépések, csapatra szabott workshop vagy tréning.",
+      "mailtoSubject": "Tréning vagy workshop",
+      "who": "Vállalati képzési csapatoknak (L&D) és designcsapatoknak.",
+      "situation": "A csapat ugyanazokon a tervezési kérdéseken akad el, és nincs közös alap a Figma, a komponensek vagy a következő lépések használatához. Egy külső szakmai szem segít tisztázni, merre érdemes továbbmenni."
+    }
+  },
+  "packages": {
+    "label": "Együttműködés",
+    "title": "Hogyan indulhatunk el?",
+    "intro": "Három jól körülhatárolt kiindulópont. Az ajánlatot a feladat és az együttműködés keretei alapján állítom össze.",
+    "whoLabel": "Kinek szól",
+    "getLabel": "Mit kapsz",
+    "ctaText": "Ajánlatot kérek",
+    "cards": [
+      {
+        "title": "Design system audit",
+        "desc": "A Figma-könyvtár, a komponensek és a dokumentáció áttekintése, prioritásos javaslatokkal a következő lépésekhez.",
+        "who": "Meglévő design systemmel dolgozó termékcsapatoknak.",
+        "highlight": "Priorizált javaslatlista",
+        "mailtoSubject": "Design system audit",
+        "bullets": [
+          "A Figma-könyvtár, a változók és a komponensek áttekintése",
+          "A dokumentáció és a használati minták áttekintése",
+          "Rangsorolt javaslatok a következő lépésekhez"
+        ],
+        "frame": "Jellemzően 3-5 munkanap, fix ár előre."
+      },
+      {
+        "title": "Senior UX/UI kapacitás",
+        "desc": "Bekapcsolódom a csapat munkájába, akár white-label formában. A havi kapacitást és a feladatkört együtt egyeztetjük.",
+        "who": "Senior tervezői segítséget kereső ügynökségeknek és termékcsapatoknak.",
+        "highlight": "Egyeztetett havi keret",
+        "mailtoSubject": "Senior UX/UI kapacitás",
+        "bullets": [
+          "UX/UI-tervezési feladatok",
+          "Design systemekkel kapcsolatos munka",
+          "Fejlesztői együttműködés, white-label formában is"
+        ],
+        "frame": "Havi kapacitás, előre egyeztetve."
+      },
+      {
+        "title": "Figma- és design system tréning",
+        "desc": "A csapat igényeire szabott tréning vagy workshop, akár több alkalommal.",
+        "who": "Vállalati designcsapatoknak és L&D-nek.",
+        "highlight": "Csapatra szabott tematika",
+        "mailtoSubject": "Figma és design system tréning",
+        "bullets": [
+          "Design system szemlélet és gyakorlat",
+          "Figma-workflow és komponensek",
+          "A csapat igényeihez igazított példák"
+        ],
+        "frame": "Fél vagy egész nap, akár több alkalom."
+      }
+    ],
+    "stepsAriaLabel": "Így dolgozunk",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Megismerés",
+        "desc": "Egy rövid hívás és a meglévő anyagok áttekintése."
+      },
+      {
+        "num": "02",
+        "title": "Ajánlat",
+        "desc": "Írásos ajánlat ütemtervvel és mérföldkövekkel."
+      },
+      {
+        "num": "03",
+        "title": "Tervezés",
+        "desc": "Rendszeres egyeztetés és látható haladás."
+      },
+      {
+        "num": "04",
+        "title": "Átadás",
+        "desc": "Fejlesztésre kész terv és dokumentáció, szükség esetén megvalósítási segítség."
+      }
+    ],
+    "frameLabel": "Keret"
+  },
+  "system": {
+    "label": "Rendszerszemlélet",
+    "title": "Ez az oldal is egy design system.",
+    "intro": "Minden szín, betű és térköz egy tokenből jön. Válts stílust vagy témát, és az egész oldal követi. A választásod csak a te böngésződben marad meg.",
+    "business": "Egy közös rendszerrel egy változtatás végigfuthat a termék egészén. Kevesebb újratervezés, gyorsabb fejlesztés, egységesebb felület. Ugyanezt a szemléletet viszem a csapatod termékébe is.",
+    "themeLabel": "Téma",
+    "themeLight": "Világos",
+    "themeDark": "Sötét",
+    "previewAriaLabel": "Élő előnézet",
+    "previewLabel": "Élő előnézet",
+    "previewTitle": "Design systemek és összetett digitális felületek, fejlesztői szemmel.",
+    "previewText": "Egy szín, egy betűtípus vagy egy sarokkerekítés megváltoztatása egy helyen, és az egész oldal azonnal átvált.",
+    "previewPrimary": "Elsődleges",
+    "previewSecondary": "Másodlagos",
+    "styleLabel": "Stílus",
+    "styleHybrid": "Hybrid",
+    "styleModern": "Modern",
+    "styleBrutalist": "Brutalist"
+  },
+  "about": {
+    "label": "Rólam",
+    "title": "Designer, fejlesztői múlttal.",
+    "story": "2006-ban grafikusként és webdesignerként kezdtem, aztán évekig frontend-fejlesztőként dolgoztam. Innen jutottam el a UI/UX és a design systemek világába. Így a felhasználók, az üzlet és a fejlesztők szempontjait is össze tudom kapcsolni. Ma design leadként designereket mentorálok.",
+    "chipsAriaLabel": "Amit még szeretek",
+    "chips": [
+      "Apa",
+      "Fotós",
+      "Túra",
+      "Kávé"
+    ],
+    "talksLabel": "Előadások és tréningek",
+    "talks": [
+      {
+        "type": "Előadás",
+        "title": "Design system, a modern kor kézikönyve",
+        "venue": "Beerup meetup",
+        "year": ""
+      },
+      {
+        "type": "Előadás",
+        "title": "DS gondolkodás a gyakorlatban",
+        "venue": "UX Reggeli",
+        "year": ""
+      },
+      {
+        "type": "Tréning",
+        "title": "Design system tréning termékcsapatoknak",
+        "venue": "Generali",
+        "year": ""
+      },
+      {
+        "type": "Tréning",
+        "title": "Design system oktatás és Figma tréning",
+        "venue": "Fundamenta",
+        "year": ""
+      },
+      {
+        "type": "Tréning",
+        "title": "UI tervezés és Figma tréning",
+        "venue": "Magyar Posta",
+        "year": ""
+      }
+    ],
+    "linkText": "Beszéljünk egy előadásról vagy tréningről",
+    "linkSubject": "Előadás vagy tréning"
+  },
+  "contact": {
+    "title": "Van egy projekted? Beszéljünk.",
+    "lead": "Írj pár sort arról, miben segíthetek, vagy hívj fel.",
+    "steps": [
+      {
+        "num": "01",
+        "text": "Írj pár sort a feladatról."
+      },
+      {
+        "num": "02",
+        "text": "Egy rövid hívásban átbeszéljük."
+      },
+      {
+        "num": "03",
+        "text": "Írásos ajánlatot kapsz ütemtervvel."
+      }
+    ],
+    "email": "vincze.joci{'@'}gmail.com",
+    "emailSubject": "Kapcsolatfelvétel a jocc.hu-ról",
+    "phoneDisplay": "+36 30 653 94 24",
+    "phoneHref": "+36306539424",
+    "ctaEmail": "Írj e-mailt",
+    "ctaBooking": "Foglalj 20 perces hívást",
+    "nextLabel": "Mi történik ezután",
+    "quote": {
+      "quote": "Pontosan becsült, és azt adta át, amit vállalt. A fejlesztők szerint ritkán kapnak ennyire használható terveket.",
+      "role": "Fejlesztési vezető",
+      "company": "biztosító",
+      "context": "Tervtől a működő felületig",
+      "_note": "KONCEPCIÓ MINTASZÖVEG, release.showContactQuote = false élesig."
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Vincze József egyéni vállalkozó"
+  },
+  "work": {
+    "label": "Munkák",
+    "title": "Válogatott munkák",
+    "intro": "Néhány projekt, amelyben a design system és a komplex felület volt a kulcs.",
+    "problemLabel": "Probléma",
+    "solutionLabel": "Megoldás",
+    "roleLabel": "Szerep",
+    "comingSoon": "Esettanulmány hamarosan",
+    "caseLink": "Esettanulmány",
+    "allWork": "Minden munka",
+    "items": [
+      {
+        "industry": "Biztosítás",
+        "year": "2022",
+        "title": "Egységes UI-rendszer egy teljes biztosítói termékportfólióra",
+        "problem": "A felületek széttöredezettek voltak, közös komponenskészlet nélkül.",
+        "solution": "Design system, dokumentáció és fejlesztői átadás.",
+        "role": "UI design és design system"
+      },
+      {
+        "industry": "Pénzügy és biztosítás",
+        "year": "2023",
+        "title": "Skálázható Figma-könyvtárak és csapattréning két nagyvállalatnál",
+        "problem": "Lassú Figma-workflow és nem egységes könyvtárak.",
+        "solution": "Audit, könyvtárépítés és a csapatok betanítása a rendszer használatára.",
+        "role": "Audit, design system és tréning"
+      },
+      {
+        "industry": "Egészségbiztosítás",
+        "year": "2021",
+        "title": "Többnyelvű design system egy nemzetközi márkának",
+        "problem": "Több nyelv, nem konzisztens márkamegjelenés.",
+        "solution": "Redesign és márkakonzisztencia több nyelven.",
+        "role": "Redesign és design system"
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Ajánlások",
+    "title": "Ajánlások",
+    "items": [
+      {
+        "quote": "Jocc gyorsan átlátta a több éve épülő termékünket, és néhány hét alatt olyan közös komponenskészletet tett le, amire a fejlesztők is azonnal tudtak építeni. Azóta egy új funkció tervezése sokkal kevesebb egyeztetéssel megy.",
+        "role": "Termékvezető",
+        "company": "pénzügyi szolgáltató",
+        "context": "Design system projekt"
+      },
+      {
+        "quote": "Csúcsidőben kértünk segítséget. Jocc önállóan, a mi nevünk alatt vitte a tervezést, és tartottuk a határidőt.",
+        "role": "Ügyvezető",
+        "company": "designügynökség",
+        "context": "Senior UX/UI kapacitás"
+      },
+      {
+        "quote": "A tréning után a csapat ugyanazt a nyelvet beszéli Figmában. Kevesebb a kérdés, gyorsabbak az átadások.",
+        "role": "Design lead",
+        "company": "biztosító",
+        "context": "Figma- és design system tréning"
+      }
+    ],
+    "_note": "KONCEPCIÓ MINTASZÖVEG. Nem valós személyhez kötött. Élesben csak valódi, engedélyezett idézet jelenhet meg; addig release.showTestimonials = false."
+  }
+}
