@@ -29,9 +29,9 @@ withDefaults(
 </script>
 
 <style scoped>
-.step.card { padding: var(--space-6) var(--space-6) 0 0; }
-.step.card h4 { font: 600 17px/1.3 var(--font-body); margin: var(--space-2) 0 var(--space-1); }
+.step.card { padding: var(--space-stack-md) var(--space-stack-md) 0 0; }
+.step.card h4 { font: 600 17px/1.3 var(--font-family-body); margin: var(--space-stack-xs) 0 4px; }
 .step.card p { color: var(--color-text-muted); font-size: 15px; }
-.step.line { display: flex; gap: var(--space-3); align-items: baseline; }
+.step.line { display: flex; gap: var(--space-inline-sm); align-items: baseline; }
 .step.line .mono { color: var(--color-text-accent); }
 </style>

@@ -34,7 +34,7 @@ withDefaults(
 </script>
 
 <style scoped>
-.section-head { max-width: 720px; margin-bottom: var(--space-12); }
+.section-head { max-width: 720px; margin-bottom: var(--space-stack-lg); }
 .section-head.no-margin { margin-bottom: 0; }
 .section-head h2 { font-size: clamp(32px, 4.2vw, 48px); margin-top: 12px; }
 </style>

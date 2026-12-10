@@ -31,18 +31,18 @@ const mailHref = computed(
 </script>
 
 <style scoped>
-.svc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); padding: var(--space-8) 0; border-top: 1px solid var(--color-border-default); }
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-stack-lg); padding: var(--card-padding) 0; border-top: var(--border-width-1) solid var(--color-border-default); }
 /* Only the last .svc on the page (the "minor" one) is also the last div-type element
    among the Services section's own siblings -- this pseudo-class is structural, not
    class-based, so it still resolves correctly even though each row is its own
    component instance (Suzan msg 275: verified against the reference's actual DOM
    order, not assumed). */
-.svc:last-of-type { border-bottom: 1px solid var(--color-border-default); }
+.svc:last-of-type { border-bottom: var(--border-width-1) solid var(--color-border-default); }
 .svc h3 { font-size: clamp(26px, 3vw, 34px); }
-.svc .desc { margin-top: var(--space-3); color: var(--color-text-muted); }
-.svc .link { margin-top: var(--space-4); }
-.svc .meta { display: grid; gap: var(--space-4); }
-.svc .meta p { margin-top: var(--space-1); }
+.svc .desc { margin-top: var(--space-inline-sm); color: var(--color-text-muted); }
+.svc .link { margin-top: var(--space-inline-md); }
+.svc .meta { display: grid; gap: var(--space-inline-md); }
+.svc .meta p { margin-top: 4px; }
 .svc.minor h3 { font-size: 24px; }
-@media (max-width: 760px) { .svc { grid-template-columns: 1fr; gap: var(--space-6); } }
+@media (max-width: 760px) { .svc { grid-template-columns: 1fr; gap: var(--space-stack-md); } }
 </style>

@@ -16,8 +16,8 @@ const { t } = useI18n();
 </script>
 
 <style scoped>
-footer { border-top: 1px solid var(--color-border-default); padding: var(--space-8) 0; }
-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); font-size: 14px; color: var(--color-text-muted); }
+footer { border-top: var(--border-width-1) solid var(--color-border-default); padding: var(--card-padding) 0; }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-inline-md); font-size: 14px; color: var(--color-text-muted); }
 footer a { text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 </style>

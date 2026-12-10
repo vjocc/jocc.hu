@@ -74,8 +74,13 @@
 
 ## 7. T7 - Akadálymentesség
 
-- [ ] **Kontraszt, tokenekből számolva.** Kiszámoltam a WCAG-kontrasztot a tokenek tényleges hex-értékeiből (nem Figma-exportból, a `tokens.vars.css` tényleges `--color-*` láncaiból), mind a 6 kombinációra, a legfontosabb pároknál (szöveg/háttér, halvány szöveg/háttér, gomb-szöveg/gomb-háttér, hibaszöveg/hibaháttér). **A legkisebb érték, amit kaptam: 4.61:1, a Hybrid Light `--color-text-muted` (slate-600, #55575e) a `--color-bg-subtle` (slate-200, #cfcfc8) háttéren - szó szerint ugyanaz a szám, amit Jocc a Figmából mért.** Ez megerősíti, hogy a token-export önmagában konzisztens, és megnevezi a legszűkebb margójú párt, amit egy jövőbeli token-finomhangolásnál külön figyelni kell.
-- [ ] **Ami ebből NEM következik automatikusan:** hogy egy adott komponens tényleg a helyes tokent használja-e (nem egy beégetett hex-et vagy rossz szemantikus tokent). Ez a T1 grep-ellenőrzésével együtt zárható le, de a végső szót a valódi renderelt oldal `getComputedStyle`-ja adja (axe/Lighthouse) - **lásd 7. szekció lent.**
+- [ ] **Kontraszt, futtatható tesztként, nem csak egyszeri számításként (Suzan, 2026-12-10).** Egy kézi számítás egy üzenetben nem reprodukálható - fél év múlva senki nem tudja ellenőrizni, hogy egy token-módosítás elrontott-e valamit. Ezért kötelező `test/contrast.test.ts` (a `test/theme.test.ts` mellé, Ford feladata, kanban kártya kiadva):
+  - a tényleges `assets/css/tokens.css`-t olvassa be futásidőben, nem egy JS-be másolt értéktáblát;
+  - oldja fel a `var(--x)` láncot rekurzívan hex-ig, mind a 6 stílus/téma kombinációra (a `--palette-light-*`/`--palette-dark-*` a stílus-blokkból, a `--color-*` a téma-blokkból jön, ebben a sorrendben);
+  - legalább ezekre a párokra számoljon WCAG-kontrasztot: `text-default`/`bg-default`, `text-muted`/`bg-default`, `text-muted`/`bg-subtle`, `action-primary-text`/`action-primary-bg`, `text-accent`/`bg-default`, `feedback-error-text`/`feedback-error-bg`;
+  - **bukjon el**, ha bármelyik pár bármelyik kombinációban 4.5 alá megy, és írja ki, melyik kombináció/pár/érték hibázott.
+  - Saját, kézi számításom (a token-lánc tényleges hex-értékeiből, nem Figma-exportból) 4.61:1 minimumot adott - a Hybrid Light `text-muted`/`bg-subtle` párra -, szó szerint egyezve Jocc Figma-mérésével. Ez a szám a teszt megírásáig egyszeri, nem reprodukálható bizonyíték; a teszt megírása után válik tartós, önellenőrző garanciává.
+- [ ] **Ami a tesztből sem következik automatikusan:** hogy egy adott komponens tényleg a helyes tokent használja-e (nem egy beégetett hex-et vagy rossz szemantikus tokent). Ez a T1 grep-ellenőrzésével együtt zárható le, de a végső szót a valódi renderelt oldal `getComputedStyle`-ja adja (axe/Lighthouse) - **lásd 10. szekció lent.**
 - [ ] `--shadow-focus` (fókuszgyűrű) minden interaktív elemen látszik - kód-szinten ellenőrizhető (van `:focus-visible` szabály, ami a tokent használja), vizuálisan nem.
 - [ ] `prefers-reduced-motion` esetén nincs animáció - a `tokens.vars.css` 6. blokkja ezt kezeli, grep-pel ellenőrizhető, hogy a komponensek nem kerülik meg saját `transition`/`animation` szabállyal.
 

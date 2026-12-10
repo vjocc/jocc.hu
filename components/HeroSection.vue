@@ -26,14 +26,13 @@ const mailHref = computed(
 </script>
 
 <style scoped>
-.hero { padding: var(--space-16) 0 var(--space-12); }
-.hero .container { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-12); align-items: center; }
-.hero .eyebrow { margin-top: var(--space-6); }
-.hero h1 { font-size: clamp(40px, 5.6vw, 72px); margin-top: var(--space-4); }
-.hero .lead { margin-top: var(--space-6); font-size: 20px; color: var(--color-text-muted); max-width: 560px; }
-.hero .ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.hero { padding: var(--space-stack-lg) 0 var(--space-stack-lg); }
+.hero .container { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-stack-lg); align-items: center; }
+.hero .eyebrow { margin-top: var(--space-stack-md); }
+.hero h1 { font-size: clamp(40px, 5.6vw, 72px); margin-top: var(--space-inline-md); }
+.hero .lead { margin-top: var(--space-stack-md); font-size: 20px; color: var(--color-text-muted); max-width: 560px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); margin-top: var(--card-padding); }
 .hero figure { margin: 0; position: relative; }
 .hero figure img { width: 100%; height: auto; display: block; max-width: 460px; margin-left: auto; }
 @media (max-width: 900px) { .hero .container { grid-template-columns: 1fr; } .hero figure img { max-width: 340px; margin: 0 auto; } }
-@media (max-width: 760px) { .hero { padding-top: var(--space-8); } }
 </style>

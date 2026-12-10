@@ -38,12 +38,12 @@ const mailHref = computed(
 </script>
 
 <style scoped>
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-stack-lg); }
 .about-grid h2 { margin-top: 12px; font-size: clamp(32px, 4.2vw, 48px); }
 .about-grid .story { margin-top: 24px; font-size: 20px; line-height: 1.55; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-inline-xs); margin-top: var(--space-stack-md); }
 .talks-label { margin-bottom: 16px; }
-.talks { border-top: 1px solid var(--color-border-default); }
-.about-link { margin-top: var(--space-6); }
+.talks { border-top: var(--border-width-1) solid var(--color-border-default); }
+.about-link { margin-top: var(--space-stack-md); }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
 </style>

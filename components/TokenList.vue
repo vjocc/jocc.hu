@@ -8,17 +8,20 @@
 </template>
 
 <script setup lang="ts">
-// Suzan msg 259/275, ACCEPTANCE.md section 1: reads the SAME 7 variables the
+// Suzan msg 259/275, ACCEPTANCE.md section 1: reads the SAME variables the
 // reference's own renderTokens() did, via runtime getComputedStyle -- never a
 // JS-side duplicate value table, so this can't drift from the CSS tokens themselves.
+// Names updated per msg 294/T1 to the v2 semantic tokens (--radius-md/--font-body were
+// project-local names from the v1 hand-authored tokens, replaced by the Figma export's
+// --radius-button/--font-family-body; full rename list in docs/DEVIATIONS.md).
 const NAMES = [
   "--color-bg-default",
   "--color-text-default",
   "--color-action-primary-bg",
   "--color-border-default",
-  "--radius-md",
-  "--font-display",
-  "--font-body",
+  "--radius-button",
+  "--font-family-display",
+  "--font-family-body",
 ];
 
 type Token = { name: string; value: string; isColor: boolean };
@@ -45,8 +48,9 @@ function refresh() {
 // (confirmed with a failing test before this fix, see test/token-list-timing.test.ts).
 //
 // Fix: react to the actual DOM mutation instead of guessing how many ticks it takes.
-// This also means TokenList no longer needs to know theme/corners refs exist at all --
+// This also means TokenList no longer needs to know theme/style refs exist at all --
 // it only cares that the attribute it reads has changed, regardless of what wrote it.
+// data-corners -> data-style per msg 294/T1 (corners retired, folded into style).
 let observer: MutationObserver | undefined;
 
 onMounted(() => {
@@ -54,7 +58,7 @@ onMounted(() => {
   observer = new MutationObserver(refresh);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme", "data-corners"],
+    attributeFilter: ["data-theme", "data-style"],
   });
 });
 
@@ -62,8 +66,11 @@ onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>
-.tokens { font-family: var(--font-mono); font-size: 13px; border-top: 1px solid #2c2d33; }
-.tokens div { display: flex; justify-content: space-between; gap: var(--space-4); padding: 10px 0; border-bottom: 1px solid #2c2d33; }
-.tokens span:last-child { color: var(--color-text-inverse-muted); display: flex; align-items: center; gap: 8px; }
-.swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #3a3b42; display: inline-block; }
+/* Always rendered inside SystemSection's forced data-theme="dark" subtree (msg
+   294/T1), so the plain (non-"inverse") semantic tokens already resolve to the dark
+   palette here -- same fix as SystemSection/SegmentedControl, see docs/DEVIATIONS.md. */
+.tokens { font-family: var(--font-family-mono); font-size: 13px; border-top: var(--border-width-1) solid var(--color-border-default); }
+.tokens div { display: flex; justify-content: space-between; gap: var(--space-gutter); padding: var(--space-stack-xs) 0; border-bottom: var(--border-width-1) solid var(--color-border-default); }
+.tokens span:last-child { color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-stack-xs); }
+.swatch { width: 14px; height: 14px; border-radius: var(--radius-badge); border: var(--border-width-1) solid var(--color-border-default); display: inline-block; }
 </style>

@@ -26,9 +26,12 @@ defineEmits<{ "update:modelValue": [value: string] }>();
 </script>
 
 <style scoped>
-.control { margin-bottom: var(--space-6); }
-.control .mono { color: var(--color-text-inverse-muted); }
-.seg { display: inline-flex; border: 1px solid #3a3b42; border-radius: var(--radius-md); margin-top: var(--space-2); overflow: hidden; }
-.seg button { font: 500 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; background: transparent; color: var(--color-text-inverse); border: 0; padding: 12px 16px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--color-text-inverse); color: var(--color-bg-inverse); }
+/* Only ever used inside SystemSection's forced data-theme="dark" subtree (msg 294/T1),
+   so the plain semantic tokens already resolve to the dark palette -- same fix as
+   SystemSection/TokenList, see docs/DEVIATIONS.md. */
+.control { margin-bottom: var(--space-stack-md); }
+.control .mono { color: var(--color-text-muted); }
+.seg { display: inline-flex; border: var(--border-width-1) solid var(--color-border-default); border-radius: var(--radius-button); margin-top: var(--space-stack-xs); overflow: hidden; }
+.seg button { font: 500 13px/1 var(--font-family-mono); letter-spacing: .06em; text-transform: uppercase; background: transparent; color: var(--color-text-default); border: 0; padding: var(--space-stack-sm) var(--space-inline-md); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--color-text-default); color: var(--color-bg-default); }
 </style>

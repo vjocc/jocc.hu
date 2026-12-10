@@ -62,8 +62,8 @@ const steps = computed(() =>
 </script>
 
 <style scoped>
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
-.steps { margin-top: var(--space-12); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--color-border-default); }
-@media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; gap: 0 var(--space-6); } }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-gutter); }
+.steps { margin-top: var(--space-stack-lg); display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--border-width-1) solid var(--color-border-default); }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; gap: 0 var(--space-gutter); } }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 </style>

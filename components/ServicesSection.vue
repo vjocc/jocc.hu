@@ -60,5 +60,5 @@ const minor = computed(() => {
 </script>
 
 <style scoped>
-.minor-label { margin: var(--space-12) 0 var(--space-2); }
+.minor-label { margin: var(--space-stack-lg) 0 var(--space-inline-xs); }
 </style>

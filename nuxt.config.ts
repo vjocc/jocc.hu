@@ -21,14 +21,17 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      // data-theme/data-corners default light/soft on every SSR render -- the inline
-      // script below (Suzan msg 278) overwrites these, synchronously, before the
-      // browser paints anything, if a stored preference says otherwise. No
-      // OS-based prefers-color-scheme auto-detect, manual toggle only (Suzan msg 275).
+      // data-theme/data-style default light/hybrid on every SSR render (matches
+      // app.config.ts's theme.defaultTheme/defaultStyle) -- the inline script below
+      // (Suzan msg 278) overwrites these, synchronously, before the browser paints
+      // anything, if a stored preference says otherwise. No OS-based
+      // prefers-color-scheme auto-detect, manual toggle only (Suzan msg 275).
+      // data-corners retired per msg 294/T1 -- corner rounding is now part of the
+      // style, not a separate axis.
       htmlAttrs: {
         lang: "hu",
         "data-theme": "light",
-        "data-corners": "soft",
+        "data-style": "hybrid",
       },
       script: [
         {

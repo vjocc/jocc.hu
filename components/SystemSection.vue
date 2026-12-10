@@ -1,5 +1,12 @@
 <template>
-  <section class="system" id="rendszer">
+  <!-- data-theme="dark" forced here (msg 294/T1): this panel always looks like a dark
+       code/preview panel regardless of the page's current theme. Previously done with
+       the old tokens' "-inverse-" color family; the v2 tokens don't have that family
+       ("inverse" now means "opposite of the CURRENT theme", which would flip the WRONG
+       way under a forced-dark subtree -- see docs/DEVIATIONS.md). Forcing data-theme
+       here and using the plain --color-bg-default/--color-text-default/
+       --color-text-muted tokens gets the same always-dark look correctly instead. -->
+  <section class="system" id="rendszer" data-theme="dark">
     <div class="container">
       <SectionHead :label="t('system.label')" :title="t('system.title')" no-margin>
         <p class="section-intro">{{ t("system.intro") }}</p>
@@ -17,15 +24,18 @@
             ]"
             @update:model-value="(v) => setTheme(v as 'light' | 'dark')"
           />
+          <!-- T2 (Figma-függő) adja majd meg a végleges megjelenést; ez a bekötés
+               most csak a data-style helyes váltását biztosítja T1 keretében. -->
           <SegmentedControl
-            :label="t('system.cornersLabel')"
-            label-id="lbl-corners"
-            :model-value="corners"
+            :label="t('system.styleLabel')"
+            label-id="lbl-style"
+            :model-value="style"
             :options="[
-              { value: 'soft', text: t('system.cornersSoft') },
-              { value: 'sharp', text: t('system.cornersSharp') },
+              { value: 'hybrid', text: t('system.styleHybrid') },
+              { value: 'modern', text: t('system.styleModern') },
+              { value: 'brutalist', text: t('system.styleBrutalist') },
             ]"
-            @update:model-value="(v) => setCorners(v as 'soft' | 'sharp')"
+            @update:model-value="(v) => setStyle(v as 'hybrid' | 'modern' | 'brutalist')"
           />
           <TokenList />
         </div>
@@ -45,20 +55,18 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
-const { theme, corners, setTheme, setCorners } = useTheme();
+const { theme, style, setTheme, setStyle } = useTheme();
 </script>
 
 <style scoped>
-.system { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
-.system :deep(.section-head p) { color: var(--color-text-inverse-muted); }
-.system .business { margin-top: var(--space-6); font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; max-width: 760px; }
-.sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); margin-top: var(--space-12); }
-.preview { border: 1px solid #2c2d33; border-radius: var(--radius-lg); padding: var(--space-8); background: #16171b; }
-.preview .mono { color: var(--color-text-inverse-muted); }
-.preview h3 { margin-top: var(--space-4); font-size: 30px; }
-.preview p { margin-top: var(--space-3); color: var(--color-text-inverse-muted); font-size: 15px; }
-.preview .row { display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
-.preview :deep(.btn-secondary) { border-color: var(--color-text-inverse); color: var(--color-text-inverse); }
-.preview :deep(.btn-secondary:hover) { background: #2c2d33; }
+.system { background: var(--color-bg-default); color: var(--color-text-default); }
+.system :deep(.section-head p) { color: var(--color-text-muted); }
+.system .business { margin-top: var(--space-stack-md); font-family: var(--font-family-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; max-width: 760px; }
+.sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-stack-lg); margin-top: var(--space-stack-lg); }
+.preview { border: var(--border-width-1) solid var(--color-border-default); border-radius: var(--radius-card); padding: var(--card-padding); background: var(--color-bg-subtle); }
+.preview .mono { color: var(--color-text-muted); }
+.preview h3 { margin-top: var(--space-inline-md); font-size: 30px; }
+.preview p { margin-top: var(--space-stack-sm); color: var(--color-text-muted); font-size: 15px; }
+.preview .row { display: flex; gap: var(--space-inline-sm); margin-top: var(--space-stack-md); flex-wrap: wrap; }
 @media (max-width: 900px) { .sys-grid { grid-template-columns: 1fr; } }
 </style>
