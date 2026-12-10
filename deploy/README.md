@@ -4,10 +4,23 @@ Everything that does not need root is already done by the time this is handed ov
 the static build exists, the files are staged, permissions are set.
 
 Preconditions (verified before handing this over):
-- `preview.jocc.hu` A record points at this machine (188.245.254.200) and has propagated.
-- `/var/www/preview.jocc.hu` exists and holds the generated site.
+- `preview.jocc.hu` A record points at this machine (188.245.254.200) and has propagated
+  (checked against 8.8.8.8, 1.1.1.1 and 9.9.9.9).
+- `npx nuxt generate` has been run; `.output/public` holds the current build.
 
-## 1. nginx
+## 1. Document root
+
+`/home/rdd` is mode 750, so nginx (www-data) cannot traverse into it -- the site has to
+live under `/var/www`. Created owned by `rdd` on purpose: after this one-time step, a
+redeploy is a plain file copy with no root at all.
+
+```
+sudo install -d -o rdd -g rdd /var/www/preview.jocc.hu
+sudo cp -r /home/rdd/dev/jocc-hu/.output/public/. /var/www/preview.jocc.hu/
+sudo chown -R rdd:rdd /var/www/preview.jocc.hu
+```
+
+## 2. nginx
 
 ```
 sudo cp /home/rdd/dev/jocc-hu/deploy/preview.jocc.hu.conf /etc/nginx/sites-available/preview.jocc.hu.conf
@@ -19,7 +32,7 @@ sudo systemctl reload nginx
 `nginx -t` must say "test is successful" before the reload. If it does not, stop and
 send the error rather than reloading a broken config.
 
-## 2. Certificate
+## 3. Certificate
 
 ```
 sudo certbot --nginx -d preview.jocc.hu
@@ -29,7 +42,7 @@ The `--nginx` authenticator has worked on this machine four times already
 (jocc.hu, backend.jocc.hu, bogarirto.hu, news.jocc.hu). It rewrites the config above
 in place and reloads nginx itself; answer yes to the HTTP-to-HTTPS redirect.
 
-## 3. Nothing else
+## 4. Nothing else
 
 No process to start, no PM2 entry, no port to open. A redeploy is a file copy.
 
