@@ -58,13 +58,25 @@ const HUNGARIAN_CODEPOINTS = {
   "U+0170 Ű": 0x0170,
 };
 
-describe("Geist Sans/Mono @font-face wiring: which face actually wins for each Hungarian codepoint", () => {
+// v2 handoff (Suzan msg 294, T1): two more style families, same self-hosted
+// latin/latin-ext split, same unicode-range convention -- see docs/DEVIATIONS.md #1.
+const FAMILY_WEIGHTS: Record<string, string[]> = {
+  Geist: ["400", "500", "600"],
+  "Geist Mono": ["400", "500"],
+  Fraunces: ["400"],
+  Inter: ["400", "600"],
+  "JetBrains Mono": ["400"],
+  Archivo: ["800", "900"],
+  "Space Grotesk": ["400", "700"],
+  "IBM Plex Mono": ["500"],
+};
+
+describe("Geist/Fraunces/Inter/Archivo/... @font-face wiring: which face actually wins for each Hungarian codepoint", () => {
   it("parses at least one @font-face block from the real tokens.css (sanity check on the test itself)", () => {
     expect(faces.length).toBeGreaterThan(0);
   });
 
-  for (const family of ["Geist", "Geist Mono"] as const) {
-    const weights = family === "Geist" ? ["400", "500", "600"] : ["400", "500"];
+  for (const [family, weights] of Object.entries(FAMILY_WEIGHTS)) {
     for (const weight of weights) {
       for (const [label, codepoint] of Object.entries(HUNGARIAN_CODEPOINTS)) {
         it(`${family} ${weight}: ${label} resolves to the latin-ext face, not the plain-latin one`, () => {

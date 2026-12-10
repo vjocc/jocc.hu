@@ -2,7 +2,7 @@
   <section class="hero" id="top">
     <div class="container">
       <div>
-        <Badge :text="t('hero.badgeText')" :date="t('hero.badgeDate')" />
+        <Badge :text="t('hero.badgeText')" :date="`${t('hero.badgeDatePrefix')} ${appConfig.availabilityUpdated}`" />
         <p class="mono eyebrow">{{ t("hero.eyebrow") }}</p>
         <h1>{{ t("hero.title") }}</h1>
         <p class="lead">{{ t("hero.lead") }}</p>
@@ -19,7 +19,11 @@
 </template>
 
 <script setup lang="ts">
+// T3 (Figma-függő) adja majd meg a badge végleges elrendezését; ez a bekötés csak a
+// T5 i18n-csere miatt megszűnt hero.badgeDate kulcs pótlása, hero.badgeDatePrefix +
+// app.config.ts availabilityUpdated-dal, ahogy a handoff (T3 HeroSection+Badge sor) kéri.
 const { t } = useI18n();
+const appConfig = useAppConfig();
 const mailHref = computed(
   () => `mailto:vincze.joci@gmail.com?subject=${encodeURIComponent(t("hero.ctaPrimarySubject"))}`,
 );

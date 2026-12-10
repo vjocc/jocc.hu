@@ -95,3 +95,24 @@ exact same localStorage key strings (`jocc-theme`, `jocc-corners`) by literal
 duplication, not by convention -- if one changes, the other must too. The composable
 no longer applies the stored preference itself; it only reads whatever the inline
 script already set (`syncFromDom()`), once Vue mounts.
+
+**Addendum (Suzan msg 294, v2/T1, 2026-12-08):** the measure for the whole project
+changed from `reference/index.html` to the Figma design-token export (see
+`handoff/v2/docs/HANDOFF-v2.md`), which retires `data-corners` -- corner rounding is
+now part of the style axis (`data-style="hybrid|modern|brutalist"`), not a separate
+toggle. The pre-paint mechanism and reasoning above are unchanged and still apply, now
+to `jocc-style`/`data-style` instead of `jocc-corners`/`data-corners`. `utils/
+themeInitScript.ts`, `composables/useTheme.ts`, `components/TokenList.vue`'s
+`MutationObserver` and `nuxt.config.ts`'s SSR default `htmlAttrs` were all updated
+together, not just the script, so there is exactly one place per concern, same as
+before. The six new style-family fonts this same handoff introduces (Fraunces, Inter,
+JetBrains Mono for Modern; Archivo, Space Grotesk, IBM Plex Mono for Brutalist) are
+**not** a new deviation entry -- the Figma/token export itself specifies them by name,
+so adding them is compliance with the new measure, not a departure from it. They were
+added with the same self-hosted latin/latin-ext split and the same unicode-range
+convention as deviation #1 above, sourced from the official `@fontsource/*` packages
+(already pre-split into latin/latin-ext files with the identical standard Google Fonts
+cut points used throughout this project -- verified against Inter's own shipped CSS,
+not assumed), each latin-ext file's Hungarian glyph presence verified via its `cmap`
+table the same way as the original Geist check, and `test/font-unicode-range.test.ts`
+extended to cover all of them.

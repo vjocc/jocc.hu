@@ -28,7 +28,7 @@ const DARK_MARKER = "MARKER-DARK-BG";
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.setAttribute("data-theme", "light");
-  document.documentElement.setAttribute("data-corners", "soft");
+  document.documentElement.setAttribute("data-style", "hybrid");
   vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element) => {
     const theme = document.documentElement.getAttribute("data-theme");
     return {

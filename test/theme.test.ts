@@ -1,10 +1,11 @@
 // Suzan msg 281: no Playwright/Chromium on this box. This is a DOM-level test
 // (happy-dom, via @nuxt/test-utils + vitest), not a browser test -- it proves the
 // criterion Suzan actually asked for: clicking the toggle really changes
-// data-theme/data-corners on the root <html> element, the value is written to
+// data-theme/data-style on the root <html> element, the value is written to
 // localStorage, and a fresh load restores it. It does NOT cover actual visual
 // appearance (colors, layout, whether the toggle looks right) -- that still needs a
 // human or a real browser, and is explicitly out of scope here.
+// data-corners -> data-style per msg 294/T1 (corners retired, folded into style).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -38,7 +39,7 @@ async function waitForAttr(name: string, value: string, timeoutMs = 1000) {
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.setAttribute("data-theme", "light");
-  document.documentElement.setAttribute("data-corners", "soft");
+  document.documentElement.setAttribute("data-style", "hybrid");
 });
 
 afterEach(() => {
@@ -54,32 +55,46 @@ describe("THEME_INIT_SCRIPT (the pre-paint <head> script, docs/DEVIATIONS.md #2)
     eval(THEME_INIT_SCRIPT);
   }
 
-  it("leaves the SSR default (light/soft) alone when nothing is stored", () => {
+  it("leaves the SSR default (light/hybrid) alone when nothing is stored", () => {
     runInitScript();
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
-    expect(document.documentElement.getAttribute("data-corners")).toBe("soft");
+    expect(document.documentElement.getAttribute("data-style")).toBe("hybrid");
   });
 
-  it("restores a previously-saved dark/sharp preference onto the root element", () => {
+  it("restores a previously-saved dark/modern preference onto the root element", () => {
     localStorage.setItem("jocc-theme", "dark");
-    localStorage.setItem("jocc-corners", "sharp");
+    localStorage.setItem("jocc-style", "modern");
 
     runInitScript();
 
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-    expect(document.documentElement.getAttribute("data-corners")).toBe("sharp");
+    expect(document.documentElement.getAttribute("data-style")).toBe("modern");
   });
 
   it("also updates the theme-color meta tag for a restored dark preference", () => {
     const meta = document.createElement("meta");
     meta.setAttribute("name", "theme-color");
-    meta.setAttribute("content", "#F3F2EE");
+    meta.setAttribute("content", "#f4f4f1");
     document.head.appendChild(meta);
     localStorage.setItem("jocc-theme", "dark");
 
     runInitScript();
 
-    expect(meta.getAttribute("content")).toBe("#101113");
+    expect(meta.getAttribute("content")).toBe("#0e0f11");
+    document.head.removeChild(meta);
+  });
+
+  it("updates the theme-color meta using the CURRENT style, not always hybrid", () => {
+    const meta = document.createElement("meta");
+    meta.setAttribute("name", "theme-color");
+    meta.setAttribute("content", "#faf8f4");
+    document.head.appendChild(meta);
+    document.documentElement.setAttribute("data-style", "modern");
+    localStorage.setItem("jocc-theme", "dark");
+
+    runInitScript();
+
+    expect(meta.getAttribute("content")).toBe("#141412");
     document.head.removeChild(meta);
   });
 
@@ -98,8 +113,8 @@ describe("THEME_INIT_SCRIPT (the pre-paint <head> script, docs/DEVIATIONS.md #2)
 describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
   const Harness = defineComponent({
     setup() {
-      const { theme, corners, setTheme, setCorners } = useTheme();
-      return { theme, corners, setTheme, setCorners };
+      const { theme, style, setTheme, setStyle } = useTheme();
+      return { theme, style, setTheme, setStyle };
     },
     render() {
       return h("div", [
@@ -114,14 +129,15 @@ describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
           "onUpdate:modelValue": (v: string) => this.setTheme(v as "light" | "dark"),
         }),
         h(SegmentedControl, {
-          label: "Sarkok",
-          labelId: "lbl-corners",
-          modelValue: this.corners,
+          label: "Stílus",
+          labelId: "lbl-style",
+          modelValue: this.style,
           options: [
-            { value: "soft", text: "Kerek" },
-            { value: "sharp", text: "Éles" },
+            { value: "hybrid", text: "Hybrid" },
+            { value: "modern", text: "Modern" },
+            { value: "brutalist", text: "Brutalist" },
           ],
-          "onUpdate:modelValue": (v: string) => this.setCorners(v as "soft" | "sharp"),
+          "onUpdate:modelValue": (v: string) => this.setStyle(v as "hybrid" | "modern" | "brutalist"),
         }),
       ]);
     },
@@ -138,15 +154,15 @@ describe("useTheme composable, driven by a real click (Suzan msg 281)", () => {
     expect(localStorage.getItem("jocc-theme")).toBe("dark");
   });
 
-  it("a real click on 'Éles' sets data-corners=sharp on <html> AND persists it", async () => {
+  it("a real click on 'Modern' sets data-style=modern on <html> AND persists it", async () => {
     const wrapper = await mountSuspended(Harness);
-    const sharpButton = wrapper.findAll("button").find((b) => b.text() === "Éles")!;
+    const modernButton = wrapper.findAll("button").find((b) => b.text() === "Modern")!;
 
-    await sharpButton.trigger("click");
-    await waitForAttr("data-corners", "sharp");
+    await modernButton.trigger("click");
+    await waitForAttr("data-style", "modern");
 
-    expect(document.documentElement.getAttribute("data-corners")).toBe("sharp");
-    expect(localStorage.getItem("jocc-corners")).toBe("sharp");
+    expect(document.documentElement.getAttribute("data-style")).toBe("modern");
+    expect(localStorage.getItem("jocc-style")).toBe("modern");
   });
 
   it("clicking back to 'Világos' after 'Sötét' flips the root attribute back", async () => {

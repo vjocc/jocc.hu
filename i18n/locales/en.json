@@ -1,238 +1,328 @@
 {
   "meta": {
-    "title": "[EN: meta.title]",
-    "description": "[EN: meta.description]",
-    "ogTitle": "[EN: meta.ogTitle]",
-    "ogDescription": "[EN: meta.ogDescription]"
+    "title": "József Vincze (Jocc) - UI/UX designer, design systems",
+    "description": "Design systems and complex digital products, built with a developer's mindset. UI/UX design, design systems, Figma training and frontend development since 2006.",
+    "ogTitle": "József Vincze (Jocc) - UI/UX designer",
+    "ogDescription": "Design systems and complex digital products, built with a developer's mindset."
   },
-  "skipLink": "[EN: skipLink]",
+  "skipLink": "Skip to content",
   "header": {
     "brandName": "Jocc",
-    "brandSub": "VINCZE JÓZSEF",
-    "brandAria": "[EN: header.brandAria]",
-    "navAriaLabel": "[EN: header.navAriaLabel]",
-    "navServices": "[EN: header.navServices]",
-    "navAbout": "[EN: header.navAbout]",
-    "navContact": "[EN: header.navContact]",
-    "navCta": "[EN: header.navCta]"
+    "brandSub": "JÓZSEF VINCZE",
+    "brandAria": "Jocc, József Vincze, home",
+    "navAriaLabel": "Main navigation",
+    "navServices": "Services",
+    "navAbout": "About",
+    "navContact": "Contact",
+    "navCta": "Let's talk",
+    "navWork": "Work"
   },
   "hero": {
-    "badgeText": "[EN: hero.badgeText]",
-    "badgeDate": "[EN: hero.badgeDate]",
-    "eyebrow": "[EN: hero.eyebrow]",
-    "title": "[EN: hero.title]",
-    "lead": "[EN: hero.lead]",
-    "ctaPrimary": "[EN: hero.ctaPrimary]",
-    "ctaPrimarySubject": "[EN: hero.ctaPrimarySubject]",
-    "ctaSecondary": "[EN: hero.ctaSecondary]",
-    "imageAlt": "[EN: hero.imageAlt]"
+    "badgeText": "Available for new projects",
+    "eyebrow": "UI/UX design / design systems / development",
+    "title": "Design systems and complex digital products, built with a developer's mindset.",
+    "lead": "Designing and building since 2006. I work on financial, insurance and enterprise products, from the Figma file to working frontend.",
+    "ctaPrimary": "Write to me",
+    "ctaPrimarySubject": "Getting in touch via jocc.hu",
+    "ctaSecondary": "Services",
+    "imageAlt": "József Vincze sits on a stool, assembling a model made of user interface elements.",
+    "ctaSecondaryWork": "Work",
+    "badgeDatePrefix": "updated:"
   },
   "trust": {
     "items": [
       {
-        "title": "[EN: trust.items[0].title]",
-        "desc": "[EN: trust.items[0].desc]"
+        "title": "Since 2006",
+        "desc": "Designing and building digital products."
       },
       {
-        "title": "[EN: trust.items[1].title]",
-        "desc": "[EN: trust.items[1].desc]"
+        "title": "Finance and insurance",
+        "desc": "Complex digital products and design systems in insurance and finance."
       },
       {
-        "title": "[EN: trust.items[2].title]",
-        "desc": "[EN: trust.items[2].desc]"
+        "title": "Developer background",
+        "desc": "I worked as a frontend developer for years, so I know my designs from the build side too."
       },
       {
-        "title": "[EN: trust.items[3].title]",
-        "desc": "[EN: trust.items[3].desc]"
+        "title": "Training and mentoring",
+        "desc": "I have run design system and Figma trainings for enterprise teams, and I mentor designers as a design lead."
+      }
+    ],
+    "clientsLabel": "Projects I have worked on"
+  },
+  "services": {
+    "label": "Services",
+    "title": "How I can help",
+    "intro": "I design digital products, build design systems and support delivery with a developer's mindset.",
+    "linkText": "Let's talk about it",
+    "whoLabel": "Who it is for",
+    "situationLabel": "Typical situation",
+    "items": [
+      {
+        "title": "Digital product design",
+        "desc": "UX/UI design for web and mobile products, from concept to development-ready designs.",
+        "mailtoSubject": "Digital product design",
+        "who": "Agencies at peak times, white-label if needed, and product teams looking for senior capacity.",
+        "situation": "The team knows what it should build, but user needs, business goals and technical limits have not come together into one direction yet. On the agency side, the deadline is close and you need an experienced designer who moves the work forward on their own."
+      },
+      {
+        "title": "Design systems",
+        "desc": "Audit, setup, documentation and evolution.",
+        "mailtoSubject": "Design system",
+        "who": "Enterprise product teams (banking, insurance, telco, SaaS) and agencies.",
+        "situation": "You design the same components again and again, and the Figma library and the live product look less and less alike. The developers are building the same button for the third time."
+      },
+      {
+        "title": "From design to working interface",
+        "desc": "I carry designs forward with a developer's mindset and take part in the frontend build.",
+        "mailtoSubject": "Frontend build",
+        "who": "Product teams and agencies where design and frontend development need to work closely together.",
+        "situation": "The design is done, but details get lost at handoff, or there is not enough developer capacity to build it. You need a partner who holds the work together between design and frontend."
+      }
+    ],
+    "minorLabel": "Additional service",
+    "minor": {
+      "title": "Consulting, workshops and training",
+      "desc": "A review of product and design system problems, shared next steps, and a workshop or training tailored to the team.",
+      "mailtoSubject": "Training or workshop",
+      "who": "Corporate L&D teams and design teams.",
+      "situation": "The team keeps getting stuck on the same design questions, with no shared ground for Figma, components or next steps. An outside expert eye helps clarify where to go next."
+    }
+  },
+  "work": {
+    "label": "Work",
+    "title": "Selected work",
+    "intro": "A few projects where the design system and complex interfaces were the key.",
+    "problemLabel": "Problem",
+    "solutionLabel": "Solution",
+    "roleLabel": "Role",
+    "comingSoon": "Case study coming soon",
+    "caseLink": "Case study",
+    "allWork": "All work",
+    "items": [
+      {
+        "industry": "Insurance",
+        "year": "2022",
+        "title": "One UI system for an entire insurance product portfolio",
+        "problem": "Fragmented interfaces with no shared component set.",
+        "solution": "Design system, documentation and developer handoff.",
+        "role": "UI design and design system"
+      },
+      {
+        "industry": "Finance and insurance",
+        "year": "2023",
+        "title": "Scalable Figma libraries and team training at two enterprises",
+        "problem": "Slow Figma workflow and inconsistent libraries.",
+        "solution": "Audit, library building and training the teams to use the system.",
+        "role": "Audit, design system and training"
+      },
+      {
+        "industry": "Health insurance",
+        "year": "2021",
+        "title": "A multilingual design system for an international brand",
+        "problem": "Several languages, inconsistent brand presence.",
+        "solution": "Redesign and brand consistency across languages.",
+        "role": "Redesign and design system"
       }
     ]
   },
-  "services": {
-    "label": "[EN: services.label]",
-    "title": "[EN: services.title]",
-    "intro": "[EN: services.intro]",
-    "linkText": "[EN: services.linkText]",
-    "whoLabel": "[EN: services.whoLabel]",
-    "situationLabel": "[EN: services.situationLabel]",
-    "items": [
-      {
-        "title": "[EN: services.items[0].title]",
-        "desc": "[EN: services.items[0].desc]",
-        "mailtoSubject": "[EN: services.items[0].mailtoSubject]",
-        "who": "[EN: services.items[0].who]",
-        "situation": "[EN: services.items[0].situation]"
-      },
-      {
-        "title": "[EN: services.items[1].title]",
-        "desc": "[EN: services.items[1].desc]",
-        "mailtoSubject": "[EN: services.items[1].mailtoSubject]",
-        "who": "[EN: services.items[1].who]",
-        "situation": "[EN: services.items[1].situation]"
-      },
-      {
-        "title": "[EN: services.items[2].title]",
-        "desc": "[EN: services.items[2].desc]",
-        "mailtoSubject": "[EN: services.items[2].mailtoSubject]",
-        "who": "[EN: services.items[2].who]",
-        "situation": "[EN: services.items[2].situation]"
-      }
-    ],
-    "minorLabel": "[EN: services.minorLabel]",
-    "minor": {
-      "title": "[EN: services.minor.title]",
-      "desc": "[EN: services.minor.desc]",
-      "mailtoSubject": "[EN: services.minor.mailtoSubject]",
-      "who": "[EN: services.minor.who]",
-      "situation": "[EN: services.minor.situation]"
-    }
-  },
   "packages": {
-    "label": "[EN: packages.label]",
-    "title": "[EN: packages.title]",
-    "intro": "[EN: packages.intro]",
-    "whoLabel": "[EN: packages.whoLabel]",
-    "getLabel": "[EN: packages.getLabel]",
-    "ctaText": "[EN: packages.ctaText]",
+    "label": "Working together",
+    "title": "How can we get started?",
+    "intro": "Three clearly defined starting points. I put the proposal together based on the task and how we will work together.",
+    "whoLabel": "Who it is for",
+    "getLabel": "What you get",
+    "ctaText": "Request a proposal",
+    "frameLabel": "Scope",
     "cards": [
       {
-        "title": "[EN: packages.cards[0].title]",
-        "desc": "[EN: packages.cards[0].desc]",
-        "who": "[EN: packages.cards[0].who]",
-        "highlight": "[EN: packages.cards[0].highlight]",
-        "mailtoSubject": "[EN: packages.cards[0].mailtoSubject]",
+        "title": "Design system audit",
+        "desc": "A review of the Figma library, components and documentation, with prioritised recommendations for next steps.",
+        "who": "Product teams working with an existing design system.",
+        "highlight": "Prioritised recommendations",
+        "mailtoSubject": "Design system audit",
         "bullets": [
-          "[EN: packages.cards[0].bullets[0]]",
-          "[EN: packages.cards[0].bullets[1]]",
-          "[EN: packages.cards[0].bullets[2]]"
-        ]
+          "Review of the Figma library, variables and components",
+          "Review of documentation and usage patterns",
+          "Ranked recommendations for next steps"
+        ],
+        "frame": "Typically 3-5 working days, fixed price upfront."
       },
       {
-        "title": "[EN: packages.cards[1].title]",
-        "desc": "[EN: packages.cards[1].desc]",
-        "who": "[EN: packages.cards[1].who]",
-        "highlight": "[EN: packages.cards[1].highlight]",
-        "mailtoSubject": "[EN: packages.cards[1].mailtoSubject]",
+        "title": "Senior UX/UI capacity",
+        "desc": "I join your team's work, white-label if needed. We agree on monthly capacity and scope together.",
+        "who": "Agencies and product teams looking for senior design help.",
+        "highlight": "Agreed monthly scope",
+        "mailtoSubject": "Senior UX/UI capacity",
         "bullets": [
-          "[EN: packages.cards[1].bullets[0]]",
-          "[EN: packages.cards[1].bullets[1]]",
-          "[EN: packages.cards[1].bullets[2]]"
-        ]
+          "UX/UI design tasks",
+          "Design system work",
+          "Developer collaboration, white-label too"
+        ],
+        "frame": "Monthly capacity, agreed in advance."
       },
       {
-        "title": "[EN: packages.cards[2].title]",
-        "desc": "[EN: packages.cards[2].desc]",
-        "who": "[EN: packages.cards[2].who]",
-        "highlight": "[EN: packages.cards[2].highlight]",
-        "mailtoSubject": "[EN: packages.cards[2].mailtoSubject]",
+        "title": "Figma and design system training",
+        "desc": "Training or a workshop tailored to the team, across several sessions if needed.",
+        "who": "Corporate design teams and L&D.",
+        "highlight": "Curriculum tailored to the team",
+        "mailtoSubject": "Figma and design system training",
         "bullets": [
-          "[EN: packages.cards[2].bullets[0]]",
-          "[EN: packages.cards[2].bullets[1]]",
-          "[EN: packages.cards[2].bullets[2]]"
-        ]
+          "Design system thinking and practice",
+          "Figma workflow and components",
+          "Examples tailored to the team"
+        ],
+        "frame": "Half or full day, multiple sessions possible."
       }
     ],
-    "stepsAriaLabel": "[EN: packages.stepsAriaLabel]",
+    "stepsAriaLabel": "How we work",
     "steps": [
       {
         "num": "01",
-        "title": "[EN: packages.steps[0].title]",
-        "desc": "[EN: packages.steps[0].desc]"
+        "title": "Discovery",
+        "desc": "A short call and a review of existing materials."
       },
       {
         "num": "02",
-        "title": "[EN: packages.steps[1].title]",
-        "desc": "[EN: packages.steps[1].desc]"
+        "title": "Proposal",
+        "desc": "A written proposal with a schedule and milestones."
       },
       {
         "num": "03",
-        "title": "[EN: packages.steps[2].title]",
-        "desc": "[EN: packages.steps[2].desc]"
+        "title": "Design",
+        "desc": "Regular check-ins and visible progress."
       },
       {
         "num": "04",
-        "title": "[EN: packages.steps[3].title]",
-        "desc": "[EN: packages.steps[3].desc]"
+        "title": "Handoff",
+        "desc": "Development-ready design and documentation, with build support if needed."
       }
     ]
   },
-  "system": {
-    "label": "[EN: system.label]",
-    "title": "[EN: system.title]",
-    "intro": "[EN: system.intro]",
-    "business": "[EN: system.business]",
-    "themeLabel": "[EN: system.themeLabel]",
-    "themeLight": "[EN: system.themeLight]",
-    "themeDark": "[EN: system.themeDark]",
-    "cornersLabel": "[EN: system.cornersLabel]",
-    "cornersSoft": "[EN: system.cornersSoft]",
-    "cornersSharp": "[EN: system.cornersSharp]",
-    "previewAriaLabel": "[EN: system.previewAriaLabel]",
-    "previewLabel": "[EN: system.previewLabel]",
-    "previewTitle": "[EN: system.previewTitle]",
-    "previewText": "[EN: system.previewText]",
-    "previewPrimary": "[EN: system.previewPrimary]",
-    "previewSecondary": "[EN: system.previewSecondary]"
-  },
-  "about": {
-    "label": "[EN: about.label]",
-    "title": "[EN: about.title]",
-    "story": "[EN: about.story]",
-    "chipsAriaLabel": "[EN: about.chipsAriaLabel]",
-    "chips": [
-      "[EN: about.chips[0]]",
-      "[EN: about.chips[1]]",
-      "[EN: about.chips[2]]",
-      "[EN: about.chips[3]]"
-    ],
-    "talksLabel": "[EN: about.talksLabel]",
-    "talks": [
+  "testimonials": {
+    "label": "Testimonials",
+    "title": "Testimonials",
+    "items": [
       {
-        "type": "[EN: about.talks[0].type]",
-        "title": "[EN: about.talks[0].title]",
-        "venue": "Beerup meetup"
+        "quote": "Jocc quickly understood a product we had been building for years, and within a few weeks delivered a shared component set our developers could build on right away. Designing a new feature now takes far less back and forth.",
+        "role": "Head of Product",
+        "company": "financial services company",
+        "context": "Design system project"
       },
       {
-        "type": "[EN: about.talks[1].type]",
-        "title": "[EN: about.talks[1].title]",
-        "venue": "UX Reggeli"
+        "quote": "We asked for help at peak time. Jocc ran the design work on his own, under our name, and we hit the deadline.",
+        "role": "Managing director",
+        "company": "design agency",
+        "context": "Senior UX/UI capacity"
       },
       {
-        "type": "[EN: about.talks[2].type]",
-        "title": "[EN: about.talks[2].title]",
-        "venue": "Generali"
-      },
-      {
-        "type": "[EN: about.talks[3].type]",
-        "title": "[EN: about.talks[3].title]",
-        "venue": "Fundamenta"
+        "quote": "After the training the team speaks the same language in Figma. Fewer questions, faster handoffs.",
+        "role": "Design lead",
+        "company": "insurance company",
+        "context": "Figma and design system training"
       }
     ],
-    "linkText": "[EN: about.linkText]",
-    "linkSubject": "[EN: about.linkSubject]"
+    "_note": "CONCEPT SAMPLE COPY. Not tied to a real person. Only real, approved quotes may go live; until then release.showTestimonials = false."
+  },
+  "system": {
+    "label": "Systems thinking",
+    "title": "This site is a design system too.",
+    "intro": "Every colour, typeface and spacing value comes from a token. Switch the style or theme and the whole site follows. Your choice is stored only in your browser.",
+    "business": "With a shared system, one change can run through the whole product. Less redesign, faster development, a more consistent interface. I bring the same approach to your team's product.",
+    "themeLabel": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "previewAriaLabel": "Live preview",
+    "previewLabel": "Live preview",
+    "previewTitle": "Design systems and complex digital products, built with a developer's mindset.",
+    "previewText": "Change a colour, a typeface or a corner radius in one place, and the whole site switches instantly.",
+    "previewPrimary": "Primary",
+    "previewSecondary": "Secondary",
+    "styleLabel": "Style",
+    "styleHybrid": "Hybrid",
+    "styleModern": "Modern",
+    "styleBrutalist": "Brutalist"
+  },
+  "about": {
+    "label": "About",
+    "title": "A designer with a developer's background.",
+    "story": "I started in 2006 as a graphic and web designer, then worked as a frontend developer for years. From there I moved into UI/UX and design systems. That is how I connect the needs of users, the business and developers. Today I mentor designers as a design lead.",
+    "chipsAriaLabel": "What else I love",
+    "chips": [
+      "Dad",
+      "Photographer",
+      "Hiking",
+      "Coffee"
+    ],
+    "talksLabel": "Talks and training",
+    "talks": [
+      {
+        "type": "Talk",
+        "title": "Design system, a modern kor kézikönyve",
+        "venue": "Beerup meetup",
+        "year": ""
+      },
+      {
+        "type": "Talk",
+        "title": "DS gondolkodás a gyakorlatban",
+        "venue": "UX Reggeli",
+        "year": ""
+      },
+      {
+        "type": "Training",
+        "title": "Design system tréning termékcsapatoknak",
+        "venue": "Generali",
+        "year": ""
+      },
+      {
+        "type": "Training",
+        "title": "Design system oktatás és Figma tréning",
+        "venue": "Fundamenta",
+        "year": ""
+      },
+      {
+        "type": "Training",
+        "title": "UI tervezés és Figma tréning",
+        "venue": "Magyar Posta",
+        "year": ""
+      }
+    ],
+    "linkText": "Let's talk about a talk or training",
+    "linkSubject": "Talk or training"
   },
   "contact": {
-    "title": "[EN: contact.title]",
-    "lead": "[EN: contact.lead]",
+    "title": "Have a project? Let's talk.",
+    "lead": "Write a few lines about how I can help, or give me a call.",
     "steps": [
       {
         "num": "01",
-        "text": "[EN: contact.steps[0].text]"
+        "text": "Write a few lines about the task."
       },
       {
         "num": "02",
-        "text": "[EN: contact.steps[1].text]"
+        "text": "We go through it in a short call."
       },
       {
         "num": "03",
-        "text": "[EN: contact.steps[2].text]"
+        "text": "You get a written proposal with a schedule."
       }
     ],
     "email": "vincze.joci{'@'}gmail.com",
-    "emailSubject": "[EN: contact.emailSubject]",
+    "emailSubject": "Getting in touch via jocc.hu",
     "phoneDisplay": "+36 30 653 94 24",
-    "phoneHref": "+36306539424"
+    "phoneHref": "+36306539424",
+    "ctaEmail": "Send an email",
+    "ctaBooking": "Book a 20-minute call",
+    "nextLabel": "What happens next",
+    "quote": {
+      "quote": "Accurate estimates, and he delivered what he committed to. Our developers say they rarely get designs this usable.",
+      "role": "Head of Development",
+      "company": "insurance company",
+      "context": "From design to working interface",
+      "_note": "CONCEPT SAMPLE COPY, release.showContactQuote = false until real."
+    }
   },
   "footer": {
-    "copyright": "[EN: footer.copyright]"
+    "copyright": "© 2026 József Vincze, sole proprietor"
   }
 }
