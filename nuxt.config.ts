@@ -9,6 +9,17 @@ export default defineNuxtConfig({
 
   // ACCEPTANCE.md section 2: hu default, no prefix (today's real URL shape);
   // en behind /en/, not yet indexed/published until Jocc's own text lands.
+  //
+  // Suzan msg 299, found in a real browser (static/curl analysis can't see this --
+  // the Accept-Language-based redirect is client-side only): @nuxtjs/i18n's
+  // `detectBrowserLanguage` is ON by default (redirectOn: "root"), so any visitor
+  // with an English-preferring browser landed on "/" got silently redirected to
+  // "/en" -- the one locale this project explicitly keeps non-public (noindex, not
+  // in the sitemap, language switcher hidden) until Jocc approves the copy. Explicit
+  // `false` here, not a redirect blocked somewhere else, so the behavior stays
+  // declared in the one place that already owns i18n routing. Locale switching is
+  // now exclusively intentional: a click on the (currently hidden) switcher, or
+  // typing /en/ directly. See test/locale-no-auto-redirect.test.ts.
   i18n: {
     bundle: { optimizeTranslationDirective: false },
     locales: [
@@ -17,6 +28,7 @@ export default defineNuxtConfig({
     ],
     defaultLocale: "hu",
     strategy: "prefix_except_default",
+    detectBrowserLanguage: false,
   },
 
   app: {
