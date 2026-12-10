@@ -20,15 +20,17 @@ export default defineNuxtConfig({
   // is now exclusively intentional: typing /en/ directly (there is no switcher UI
   // built yet to click).
   //
-  // Suzan msg 308, worth stating precisely rather than asserting protections that
-  // don't exist yet (the exact nginx-comment failure class from September -- a
+  // Suzan msg 308/311, worth stating precisely rather than asserting protections
+  // that don't exist (the exact nginx-comment failure class from September -- a
   // comment claiming something is already true is worse than no comment, because
-  // someone will build on it): as of commit 39ca17b, `/en` actually carries a
-  // `noindex` robots meta (app.vue, locale-conditional), verified with a real
-  // browser in test/locale-no-auto-redirect.test.ts. "Not in the sitemap" has
-  // nothing to exclude from yet -- no sitemap module exists in this project. The
-  // language switcher isn't "hidden" so much as not built yet -- there is no
-  // switcher component anywhere in components/ to show or hide.
+  // someone will build on it): `/en` carries a real `noindex` meta (app.vue,
+  // locale-conditional), verified with a real browser in
+  // test/locale-no-auto-redirect.test.ts. There is no sitemap module and no
+  // language-switcher UI anywhere in this project (measured: `grep -rni sitemap`
+  // and a search for switchLocalePath/setLocale/localePath both come up empty
+  // except this comment itself) -- so right now `/en` is reachable only by typing
+  // the URL directly. Whichever commit later adds a sitemap or a switcher is the
+  // one responsible for excluding/hiding `/en` from it, not this comment.
   i18n: {
     bundle: { optimizeTranslationDirective: false },
     locales: [
