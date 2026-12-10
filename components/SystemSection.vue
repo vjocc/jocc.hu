@@ -1,11 +1,18 @@
 <template>
-  <!-- data-theme="dark" forced here (msg 294/T1): this panel always looks like a dark
-       code/preview panel regardless of the page's current theme. Previously done with
-       the old tokens' "-inverse-" color family; the v2 tokens don't have that family
-       ("inverse" now means "opposite of the CURRENT theme", which would flip the WRONG
-       way under a forced-dark subtree -- see docs/DEVIATIONS.md). Forcing data-theme
-       here and using the plain --color-bg-default/--color-text-default/
-       --color-text-muted tokens gets the same always-dark look correctly instead. -->
+  <!-- data-theme="dark" forced here: Jocc's own instruction, HANDOFF-v2.md line 75
+       ("A sötét System szekció --color-text-inverse-muted helyett egy data-theme='dark'
+       részfát kapjon, és a szokásos --color-text-muted-ot használja"), not Ford's call
+       -- see docs/DEVIATIONS.md #2 for the full attribution (Suzan msg 297 correction).
+       The EXTENSION to also swap --color-bg-inverse/--color-text-inverse (not just
+       text-muted) is Ford's inference, confirmed correct by Suzan msg 297: the v2
+       tokens' "-inverse-" family means "opposite of the CURRENT theme", which would
+       flip the WRONG way under a forced-dark subtree (producing a light background)
+       if left as "-inverse-". Open question raised to Suzan/Jocc, not decided here:
+       in the OLD reference this panel was ALWAYS dark regardless of page theme, by
+       design, for contrast; under data-theme="dark" forced, a visitor already in dark
+       mode will see this panel blend into the rest of the page instead of standing
+       out. Built exactly per the handoff text regardless -- not guessed around. -->
+
   <section class="system" id="rendszer" data-theme="dark">
     <div class="container">
       <SectionHead :label="t('system.label')" :title="t('system.title')" no-margin>

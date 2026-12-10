@@ -116,3 +116,33 @@ cut points used throughout this project -- verified against Inter's own shipped 
 not assumed), each latin-ext file's Hungarian glyph presence verified via its `cmap`
 table the same way as the original Geist check, and `test/font-unicode-range.test.ts`
 extended to cover all of them.
+
+## 3. SystemSection forces `data-theme="dark"` on its own subtree (v2/T1)
+
+**What:** `components/SystemSection.vue`'s root `<section>` carries a literal
+`data-theme="dark"` attribute, overriding whatever theme the rest of the page is in.
+`SegmentedControl.vue` and `TokenList.vue` (both only ever rendered inside this
+section) were updated to use the plain `--color-bg-default`/`--color-text-default`/
+`--color-text-muted` tokens instead of the v1 "-inverse-" family, since that family no
+longer means "always the opposite of whatever this looks like" in the v2 tokens -- it
+means "opposite of the CURRENT theme", which flips the wrong way under a forced dark
+subtree (it would resolve to a light background).
+
+**Decided by:** Jocc, in his own handoff text (`handoff/v2/docs/HANDOFF-v2.md` line 75):
+"A sötét System szekció `--color-text-inverse-muted` helyett egy `data-theme='dark'`
+részfát kapjon, és a szokásos `--color-text-muted`-ot használja." Not Ford's call, and
+not Suzan's -- corrected on the record after an earlier draft of this entry attributed
+it loosely (Suzan msg 297, 2026-12-10). The **extension** of that instruction to also
+swap `--color-bg-inverse`/`--color-text-inverse` (Jocc's text only names the muted
+token) is Ford's inference, needed for the section to render correctly at all rather
+than literally following only the one sentence -- confirmed correct by Suzan (msg 297).
+
+**Open question, not decided here (Suzan is taking this to Jocc with the other
+Figma-dependent questions):** in `reference/index.html`, this section was *always* dark
+regardless of the page's theme -- that was the point, a dark panel standing out against
+a light page. With a forced `data-theme="dark"` subtree, a visitor who has the whole
+page in dark mode will see this section blend into the rest of the page instead of
+standing out, because there is no longer a theme difference between them. This may be
+exactly what the Figma Launch design intends, or it may not be -- neither Suzan nor
+Ford can see the Figma file to check. Built exactly as Jocc's text specifies regardless
+of this open question, not guessed around.
